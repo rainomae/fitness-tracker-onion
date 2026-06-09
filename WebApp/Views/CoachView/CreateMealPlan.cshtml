@@ -1,0 +1,267 @@
+@model WebApp.ViewModels.CreateMealPlanViewModel
+@{
+    var isEdit = ViewBag.PlanId != null;
+    ViewData["Title"] = isEdit ? App.Resources.Views.Home.EditMealPlanTitle : App.Resources.Views.Home.CreateMealPlanTitle;
+}
+
+<div class="mb-4">
+    <a asp-action="TraineeDetail" asp-route-traineeId="@Model.TraineeId" class="text-decoration-none d-inline-flex align-items-center gap-1" style="font-size:.8125rem">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        @App.Resources.Views.Home.BackToLabel @Model.Trainee?.FirstName @Model.Trainee?.LastName
+    </a>
+</div>
+
+<div class="ft-page-header">
+    <div>
+        <h2>@(isEdit ? App.Resources.Views.Home.EditMealPlanTitle : App.Resources.Views.Home.CreateMealPlanTitle)</h2>
+        <p>@App.Resources.Views.Home.ForLabel @Model.Trainee?.FirstName @Model.Trainee?.LastName</p>
+    </div>
+</div>
+
+<form asp-action="@(isEdit ? "EditMealPlan" : "CreateMealPlan")" method="post" id="mealPlanForm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="TraineeId" />
+    @if (isEdit)
+    {
+        <input type="hidden" name="planId" value="@ViewBag.PlanId" />
+    }
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">@App.Resources.Views.Home.PlanDetailsHeader</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="PlanName" class="form-label">@App.Resources.Views.Home.PlanName</label>
+                    <input asp-for="PlanName" class="form-control" placeholder="@App.Resources.Views.Home.BulkingPlaceholder" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PlanDescription" class="form-label">@App.Resources.Views.Home.OptionalDescription</label>
+                    <input asp-for="PlanDescription" class="form-control" placeholder="@App.Resources.Views.Home.BriefOverviewShort" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Since" class="form-label">@App.Resources.Views.Home.StartDate</label>
+                    <input asp-for="Since" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Until" class="form-label">@App.Resources.Views.Home.EndDateOptional</label>
+                    <input asp-for="Until" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DailyKcalTarget" class="form-label">@App.Resources.Views.Home.DailyKcalTargetLabel</label>
+                    <input asp-for="DailyKcalTarget" type="number" class="form-control" placeholder="@App.Resources.Views.Home.DailyKcalPlaceholder" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="DailyProteinTarget" class="form-label">@App.Resources.Views.Home.DailyProteinTargetLabel</label>
+                    <input asp-for="DailyProteinTarget" type="number" class="form-control" placeholder="@App.Resources.Views.Home.DailyProteinPlaceholder" />
+                </div>
+                <div class="col-12">
+                    <label asp-for="NutritionNotes" class="form-label">@App.Resources.Views.Home.NutritionNotesOptional</label>
+                    <textarea asp-for="NutritionNotes" class="form-control" rows="2" placeholder="@App.Resources.Views.Home.NutritionNotesPlaceholder"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">@App.Resources.Views.Home.MealsHeader</h5>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="addMealBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.25rem;vertical-align:-1px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            @App.Resources.Views.Home.AddMealBtn
+        </button>
+    </div>
+
+    <div id="mealsContainer"></div>
+
+    <script type="application/json" id="initialMealsData">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Meals, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }))</script>
+
+    <div id="noMeals" class="alert alert-info py-2 small">
+        @App.Resources.Views.Home.ClickAddMeal
+    </div>
+
+    <div id="ingredientPickerOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1050;align-items:center;justify-content:center">
+        <div style="background:#fff;border-radius:8px;width:100%;max-width:500px;max-height:80vh;display:flex;flex-direction:column;margin:1rem">
+            <div style="padding:1rem;border-bottom:1px solid #dee2e6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="mb-0 fw-bold">@App.Resources.Views.Home.AddIngredientBtn</h6>
+                    <button type="button" class="btn-close" id="closePickerBtn"></button>
+                </div>
+                <input type="text" class="form-control form-control-sm" id="ingredientSearch" placeholder="@App.Resources.Views.Home.SearchIngredients" />
+            </div>
+            <div id="ingredientPickerList" style="overflow-y:auto;padding:0;flex:1"></div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+        <a asp-action="TraineeDetail" asp-route-traineeId="@Model.TraineeId" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.CreateMealPlanBtn</button>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+(function() {
+    let mealIndex = 0;
+    let allIngredients = [];
+    let activeMealCard = null;
+    const mealsContainer = document.getElementById('mealsContainer');
+    const noMealsMsg = document.getElementById('noMeals');
+    const overlay = document.getElementById('ingredientPickerOverlay');
+    const searchInput = document.getElementById('ingredientSearch');
+    const pickerList = document.getElementById('ingredientPickerList');
+
+    function updateNoMealsMsg() {
+        noMealsMsg.style.display = mealsContainer.children.length === 0 ? 'block' : 'none';
+    }
+
+    function reindexIngredients(mealCard) {
+        const mIdx = mealCard.getAttribute('data-meal-index');
+        mealCard.querySelectorAll('.ingredient-card').forEach((card, iIdx) => {
+            card.querySelector('.input-ingredient-id').name = `Meals[${mIdx}].Ingredients[${iIdx}].IngredientId`;
+            card.querySelector('.input-amount').name = `Meals[${mIdx}].Ingredients[${iIdx}].Amount`;
+        });
+    }
+
+    function addIngredientToMeal(mealCard, ingredientId, ingredientName, kcal, protein) {
+        const container = mealCard.querySelector('.ingredients-container');
+        const card = document.createElement('div');
+        card.className = 'card mb-1 ingredient-card';
+        card.draggable = true;
+        card.innerHTML = `
+            <div class="card-body py-2 px-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="drag-handle" style="cursor:grab;color:var(--gray-400);display:flex" title="@App.Resources.Views.Home.DragToReorder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+                        </span>
+                        <span class="fw-medium small">${ingredientName}</span>
+                        <small class="text-muted">(${kcal} kcal, ${protein}g protein /100g)</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="hidden" class="input-ingredient-id" value="${ingredientId}" />
+                        <input type="number" class="form-control form-control-sm input-amount" value="100" min="1" step="any" style="width:80px" />
+                        <span class="small text-muted">g</span>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 remove-ing-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        card.querySelector('.remove-ing-btn').addEventListener('click', () => {
+            card.remove();
+            reindexIngredients(mealCard);
+        });
+        container.appendChild(card);
+        reindexIngredients(mealCard);
+        mealCard.querySelector('.no-ingredients-hint').style.display = 'none';
+        initDragDrop(container, mealCard);
+    }
+
+    function initDragDrop(container, mealCard) {
+        let draggedEl = null;
+        container.ondragstart = e => { const c = e.target.closest('.ingredient-card'); if (c) { draggedEl = c; c.style.opacity = '.4'; e.dataTransfer.effectAllowed = 'move'; } };
+        container.ondragend = () => { if (draggedEl) draggedEl.style.opacity = '1'; draggedEl = null; container.querySelectorAll('.ingredient-card').forEach(c => c.classList.remove('drag-over')); reindexIngredients(mealCard); };
+        container.ondragover = e => { e.preventDefault(); const t = e.target.closest('.ingredient-card'); if (!t || t === draggedEl) return; container.querySelectorAll('.ingredient-card').forEach(c => c.classList.remove('drag-over')); t.classList.add('drag-over'); const r = t.getBoundingClientRect(); if (e.clientY < r.top + r.height/2) container.insertBefore(draggedEl, t); else container.insertBefore(draggedEl, t.nextSibling); };
+        container.ondrop = e => e.preventDefault();
+    }
+
+    function addMeal() {
+        const mIdx = mealIndex++;
+        const card = document.createElement('div');
+        card.className = 'card mb-3 meal-card';
+        card.setAttribute('data-meal-index', mIdx);
+        card.innerHTML = `
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <input type="text" name="Meals[${mIdx}].MealName" class="form-control form-control-sm fw-bold" style="max-width:300px" placeholder="@App.Resources.Views.Home.MealNamePlanPlaceholder" required />
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-dark btn-sm add-ingredient-to-meal">@App.Resources.Views.Home.AddIngredientBtn</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-meal-btn">@App.Resources.Views.Home.Remove</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <input type="text" name="Meals[${mIdx}].MealDesc" class="form-control form-control-sm mb-3" placeholder="@App.Resources.Views.Home.DescOptionalPlaceholder" />
+                <div class="ingredients-container"></div>
+                <div class="text-muted small text-center py-2 no-ingredients-hint">@App.Resources.Views.Home.ClickAddIngredientHint</div>
+            </div>`;
+        card.querySelector('.remove-meal-btn').addEventListener('click', () => { card.remove(); updateNoMealsMsg(); });
+        card.querySelector('.add-ingredient-to-meal').addEventListener('click', async () => {
+            activeMealCard = card;
+            await loadAllIngredients();
+            searchInput.value = '';
+            renderPickerList();
+            overlay.style.display = 'flex';
+            searchInput.focus();
+        });
+        mealsContainer.appendChild(card);
+        updateNoMealsMsg();
+    }
+
+    document.getElementById('addMealBtn').addEventListener('click', addMeal);
+
+    async function loadAllIngredients() {
+        if (allIngredients.length > 0) return;
+        const res = await fetch('/CoachView/GetAllIngredients');
+        allIngredients = await res.json();
+    }
+
+    function renderPickerList() {
+        const q = searchInput.value.toLowerCase();
+        const filtered = allIngredients.filter(i => !q || i.name.toLowerCase().includes(q));
+        pickerList.innerHTML = '';
+        if (!filtered.length) { pickerList.innerHTML = '<div class="p-3 text-muted small">@App.Resources.Views.Home.NoIngredientsFound</div>'; return; }
+        filtered.forEach(ing => {
+            const item = document.createElement('div');
+            item.className = 'px-3 py-2 d-flex justify-content-between align-items-center';
+            item.style.cssText = 'cursor:pointer;border-bottom:1px solid #f0f0f0';
+            item.innerHTML = `
+                <div>
+                    <span class="fw-medium">${ing.name}</span>
+                    <small class="text-muted ms-1">${ing.kcal} kcal, ${ing.protein}g protein</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-dark">@App.Resources.Views.Home.AddBtn</button>`;
+            item.querySelector('button').addEventListener('click', e => {
+                e.stopPropagation();
+                if (activeMealCard) addIngredientToMeal(activeMealCard, ing.id, ing.name, ing.kcal, ing.protein);
+                overlay.style.display = 'none';
+            });
+            item.addEventListener('mouseenter', () => item.style.background = '#f8f9fa');
+            item.addEventListener('mouseleave', () => item.style.background = '');
+            pickerList.appendChild(item);
+        });
+    }
+
+    document.getElementById('closePickerBtn').addEventListener('click', () => overlay.style.display = 'none');
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.style.display = 'none'; });
+    searchInput.addEventListener('input', renderPickerList);
+
+    const initialData = document.getElementById('initialMealsData');
+    if (initialData) {
+        const initialMeals = JSON.parse(initialData.textContent || '[]');
+        if (initialMeals.length > 0) {
+            (async () => {
+                await loadAllIngredients();
+                initialMeals.forEach(m => {
+                    addMeal();
+                    const card = mealsContainer.lastElementChild;
+                    card.querySelector('input[name$=".MealName"]').value = m.mealName || '';
+                    card.querySelector('input[name$=".MealDesc"]').value = m.mealDesc || '';
+                    (m.ingredients || []).forEach(ing => {
+                        const found = allIngredients.find(a => a.id === ing.ingredientId);
+                        const kcal = found ? found.kcal : 0;
+                        const protein = found ? found.protein : 0;
+                        addIngredientToMeal(card, ing.ingredientId, ing.ingredientName, kcal, protein);
+                        const lastIngCard = card.querySelector('.ingredients-container').lastElementChild;
+                        if (lastIngCard) lastIngCard.querySelector('.input-amount').value = ing.amount;
+                    });
+                });
+            })();
+        }
+    }
+
+    updateNoMealsMsg();
+})();
+</script>
+<style>
+    .ingredient-card.drag-over { border-color: var(--primary) !important; box-shadow: 0 0 0 2px rgba(0,0,0,.1); }
+    .drag-handle:active { cursor: grabbing; }
+</style>
+}

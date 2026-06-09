@@ -1,0 +1,36 @@
+@model ExerciseFormViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.AddExerciseTitle;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">@App.Resources.Views.Home.AddExerciseTitle</div>
+            <div class="card-body">
+                <form asp-area="Admin" asp-action="CreateExercise" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.NameEnglish</label>
+                        <input asp-for="NameEn" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.NameEstonian</label>
+                        <input asp-for="NameEt" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.TypeOrMuscle</label>
+                        <input asp-for="ExerciseType" class="form-control" placeholder="@App.Resources.Views.Home.MuscleGroupPlaceholder" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.Description</label>
+                        <input asp-for="DescEn" class="form-control" />
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-area="Admin" asp-action="Exercises" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+                        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

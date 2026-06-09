@@ -1,0 +1,363 @@
+@model WebApp.ViewModels.NutritionIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Nutrition;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Nutrition</h2>
+        <p>@App.Resources.Views.Home.NutritionSubtitle</p>
+    </div>
+    <a asp-action="LogMeal" class="btn btn-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogMeal
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">@App.Resources.Views.Home.TodayNutrition</div>
+    <div class="card-body">
+        <div class="row g-3 mb-3">
+            <div class="col-md-3 col-6">
+                <span class="ft-stat-label">@App.Resources.Views.Home.Calories</span>
+                <div class="fw-bold fs-5 mt-1">@Model.TodayCalories.ToString("F0") / @(Model.DailyCalorieTarget?.ToString() ?? "---") <small class="text-muted fw-normal">kcal</small></div>
+                <div class="progress mt-2" style="height:5px">
+                    @{var calPct = Model.DailyCalorieTarget > 0 ? Math.Min(100, (double)Model.TodayCalories / Model.DailyCalorieTarget.Value * 100) : 0;}
+                    <div class="progress-bar" style="width:@calPct%"></div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="ft-stat-label">@App.Resources.Views.Home.Protein</span>
+                <div class="fw-bold fs-5 mt-1">@Model.TodayProtein.ToString("F1") / @(Model.DailyProteinTarget?.ToString() ?? "---") <small class="text-muted fw-normal">g</small></div>
+                <div class="progress mt-2" style="height:5px">
+                    @{var protPct = Model.DailyProteinTarget > 0 ? Math.Min(100, (double)Model.TodayProtein / Model.DailyProteinTarget.Value * 100) : 0;}
+                    <div class="progress-bar bg-success" style="width:@protPct%"></div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="ft-stat-label">@App.Resources.Views.Home.Fat</span>
+                <div class="fw-bold fs-5 mt-1">@Model.TodayFat.ToString("F1") <small class="text-muted fw-normal">g</small></div>
+            </div>
+            <div class="col-md-3 col-6">
+                <span class="ft-stat-label">@App.Resources.Views.Home.Carbs</span>
+                <div class="fw-bold fs-5 mt-1">@Model.TodayCarbs.ToString("F1") <small class="text-muted fw-normal">g</small></div>
+            </div>
+        </div>
+
+        @if (Model.TodayMeals.Any())
+        {
+            <h6 class="fw-bold mb-2" style="border-top:1px solid var(--gray-100);padding-top:.75rem">@App.Resources.Views.Home.TodayMeals</h6>
+            @foreach (var meal in Model.TodayMeals)
+            {
+                <div class="card mb-2 meal-expandable" style="cursor:pointer">
+                    <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center meal-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <svg class="expand-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="fw-medium">@meal.MealName</span>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <small class="text-muted">@meal.Calories.ToString("F0") kcal</small>
+                                <small class="text-muted">P: @meal.Protein.ToString("F1")g</small>
+                                <small class="text-muted">F: @meal.Fat.ToString("F1")g</small>
+                                <small class="text-muted">C: @meal.Carbs.ToString("F1")g</small>
+                            </div>
+                        </div>
+                        <div class="meal-details" style="display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #f0f0f0">
+                            @if (meal.IngredientDetails.Any())
+                            {
+                                <table class="table table-sm mb-0" style="font-size:.8125rem">
+                                    <thead><tr><th>@App.Resources.Views.Home.IngredientHeader</th><th>@App.Resources.Views.Home.AmountHeader</th><th>@App.Resources.Views.Home.KcalHeader</th><th>@App.Resources.Views.Home.ProteinHeader</th><th>@App.Resources.Views.Home.FatHeader</th><th>@App.Resources.Views.Home.CarbsHeader</th></tr></thead>
+                                    <tbody>
+                                        @foreach (var ing in meal.IngredientDetails)
+                                        {
+                                            <tr>
+                                                <td class="fw-medium">@ing.Name</td>
+                                                <td>@ing.AmountG g</td>
+                                                <td>@ing.Calories.ToString("F0")</td>
+                                                <td>@ing.Protein.ToString("F1")g</td>
+                                                <td>@ing.Fat.ToString("F1")g</td>
+                                                <td>@ing.Carbs.ToString("F1")g</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <small class="text-muted">@App.Resources.Views.Home.NoIngredientsRecorded</small>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-muted small mb-0" style="border-top:1px solid var(--gray-100);padding-top:.75rem">@App.Resources.Views.Home.NoMealsLogged</p>
+        }
+    </div>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "plan" ? "active" : "")"
+           asp-action="Index" asp-route-tab="plan">@App.Resources.Views.Home.MealPlanTab</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "history" ? "active" : "")"
+           asp-action="Index" asp-route-tab="history">@App.Resources.Views.Home.MealHistory</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "library" ? "active" : "")"
+           asp-action="Index" asp-route-tab="library">@App.Resources.Views.Home.IngredientLibrary</a>
+    </li>
+</ul>
+
+@if (Model.ActiveTab == "plan")
+{
+    @if (!Model.MealPlansWithMeals.Any())
+    {
+        <div class="alert alert-info">@App.Resources.Views.Home.NoActiveMealPlan</div>
+    }
+    @foreach (var plan in Model.MealPlansWithMeals)
+    {
+        var isActive = plan.Since <= DateTime.UtcNow && (plan.Until == null || plan.Until >= DateTime.UtcNow);
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold">@plan.MealPlanName</span>
+                    @if (isActive) { <span class="badge bg-success">@App.Resources.Views.Home.Active</span> }
+                    else { <span class="badge bg-secondary">@App.Resources.Views.Home.Inactive</span> }
+                </div>
+                <small class="text-muted">@plan.Since.ToString("d/M/yyyy") - @(plan.Until?.ToString("d/M/yyyy") ?? App.Resources.Views.Home.OngoingPlan)</small>
+            </div>
+            <div class="card-body">
+                @if (plan.MealPlanDesc != null)
+                {
+                    <p class="text-muted small mb-3">@plan.MealPlanDesc</p>
+                }
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <h6 class="fw-bold mb-2">@App.Resources.Views.Home.DailyTargets</h6>
+                        @if (plan.DailyKcalTarget.HasValue)
+                        {
+                            <div class="d-flex justify-content-between mb-1">
+                                <small class="text-muted">@App.Resources.Views.Home.Calories</small>
+                                <small class="fw-bold">@plan.DailyKcalTarget kcal</small>
+                            </div>
+                        }
+                        @if (plan.DailyProteinTarget.HasValue)
+                        {
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">@App.Resources.Views.Home.Protein</small>
+                                <small class="fw-bold">@plan.DailyProteinTarget g</small>
+                            </div>
+                        }
+                    </div>
+                    @if (plan.MealNutritionDesc != null)
+                    {
+                        <div class="col-md-8">
+                            <h6 class="fw-bold mb-2">@App.Resources.Views.Home.PlanDetails</h6>
+                            <p class="text-muted small">@plan.MealNutritionDesc</p>
+                        </div>
+                    }
+                </div>
+
+                @if (plan.Meals.Any())
+                {
+                    <h6 class="fw-bold mb-2" style="border-top:1px solid var(--gray-100);padding-top:.75rem">@App.Resources.Views.Home.MealsInPlan</h6>
+                    @foreach (var mwm in plan.Meals)
+                    {
+                        <div class="card mb-2 meal-expandable" style="cursor:pointer">
+                            <div class="card-body py-2 px-3">
+                                <div class="d-flex justify-content-between align-items-center meal-header">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <svg class="expand-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><path d="m9 18 6-6-6-6"/></svg>
+                                        <span class="fw-medium">@mwm.MealName</span>
+                                    </div>
+                                    <div class="d-flex gap-3">
+                                        <small class="text-muted">@mwm.Calories.ToString("F0") kcal</small>
+                                        <small class="text-muted">P: @mwm.Protein.ToString("F1")g</small>
+                                        <small class="text-muted">F: @mwm.Fat.ToString("F1")g</small>
+                                        <small class="text-muted">C: @mwm.Carbs.ToString("F1")g</small>
+                                    </div>
+                                </div>
+                                <div class="meal-details" style="display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #f0f0f0">
+                                    @if (mwm.IngredientDetails.Any())
+                                    {
+                                        <table class="table table-sm mb-0" style="font-size:.8125rem">
+                                            <thead><tr><th>@App.Resources.Views.Home.IngredientHeader</th><th>@App.Resources.Views.Home.AmountHeader</th><th>@App.Resources.Views.Home.KcalHeader</th><th>@App.Resources.Views.Home.ProteinHeader</th><th>@App.Resources.Views.Home.FatHeader</th><th>@App.Resources.Views.Home.CarbsHeader</th></tr></thead>
+                                            <tbody>
+                                                @foreach (var ing in mwm.IngredientDetails)
+                                                {
+                                                    <tr>
+                                                        <td class="fw-medium">@ing.Name</td>
+                                                        <td>@ing.AmountG g</td>
+                                                        <td>@ing.Calories.ToString("F0")</td>
+                                                        <td>@ing.Protein.ToString("F1")g</td>
+                                                        <td>@ing.Fat.ToString("F1")g</td>
+                                                        <td>@ing.Carbs.ToString("F1")g</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-muted">@App.Resources.Views.Home.NoIngredientsForMeal</small>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted small mb-0" style="border-top:1px solid var(--gray-100);padding-top:.75rem">@App.Resources.Views.Home.NoMealsInPlan</p>
+                }
+            </div>
+        </div>
+    }
+}
+else if (Model.ActiveTab == "history")
+{
+    <form method="get" class="card mb-3">
+        <div class="card-body py-2">
+            <input type="hidden" name="tab" value="history" />
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.Search</label>
+                    <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.MealSearchPlaceholder" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.From</label>
+                    <input type="date" name="dateFrom" value="@Model.DateFrom" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.To</label>
+                    <input type="date" name="dateTo" value="@Model.DateTo" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-dark btn-sm flex-grow-1">@App.Resources.Views.Home.Filter</button>
+                    <a asp-action="Index" asp-route-tab="history" class="btn btn-outline-secondary btn-sm">@App.Resources.Views.Home.Clear</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.RecentMealEntries.Any())
+    {
+        <div class="alert alert-info">@App.Resources.Views.Home.NoMealHistory</div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="list-group list-group-flush">
+                @foreach (var meal in Model.RecentMealEntries)
+                {
+                    <div class="list-group-item meal-expandable" style="cursor:pointer">
+                        <div class="d-flex justify-content-between align-items-center meal-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <svg class="expand-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="fw-medium">@meal.MealName</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <small>@meal.Calories.ToString("F0") kcal</small>
+                                <small class="text-muted">P: @meal.Protein.ToString("F1")g</small>
+                                <small class="text-muted">F: @meal.Fat.ToString("F1")g</small>
+                                <small class="text-muted">C: @meal.Carbs.ToString("F1")g</small>
+                                <small class="text-muted">@meal.MealEntryDate.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                                <a asp-action="EditMealEntry" asp-route-id="@meal.Id"
+                                   class="btn btn-sm btn-outline-secondary py-0 px-1" title="@App.Resources.Views.Home.Edit" onclick="event.stopPropagation()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 delete-meal-btn"
+                                        data-id="@meal.Id" title="@App.Resources.Views.Home.Delete" onclick="event.stopPropagation()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="meal-details" style="display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #f0f0f0">
+                            @if (meal.IngredientDetails.Any())
+                            {
+                                <table class="table table-sm mb-0" style="font-size:.8125rem">
+                                    <thead><tr><th>@App.Resources.Views.Home.IngredientHeader</th><th>@App.Resources.Views.Home.AmountHeader</th><th>@App.Resources.Views.Home.KcalHeader</th><th>@App.Resources.Views.Home.ProteinHeader</th><th>@App.Resources.Views.Home.FatHeader</th><th>@App.Resources.Views.Home.CarbsHeader</th></tr></thead>
+                                    <tbody>
+                                        @foreach (var ing in meal.IngredientDetails)
+                                        {
+                                            <tr>
+                                                <td class="fw-medium">@ing.Name</td>
+                                                <td>@ing.AmountG g</td>
+                                                <td>@ing.Calories.ToString("F0")</td>
+                                                <td>@ing.Protein.ToString("F1")g</td>
+                                                <td>@ing.Fat.ToString("F1")g</td>
+                                                <td>@ing.Carbs.ToString("F1")g</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <small class="text-muted">@App.Resources.Views.Home.NoIngredientsRecorded</small>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else if (Model.ActiveTab == "library")
+{
+    <div class="card mb-3">
+        <div class="card-body py-2">
+            <input type="text" id="ingredientSearch" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchIngredients" />
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover" id="ingredientTable">
+                <thead>
+                    <tr>
+                        <th>@App.Resources.Views.Home.Name</th>
+                        <th>@App.Resources.Views.Home.KcalPer100g</th>
+                        <th>@App.Resources.Views.Home.ProteinHeader</th>
+                        <th>@App.Resources.Views.Home.FatHeader</th>
+                        <th>@App.Resources.Views.Home.CarbsHeader</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ing in Model.Ingredients)
+                    {
+                        <tr data-name="@ing.Name.ToLower()">
+                            <td class="fw-medium">@ing.Name</td>
+                            <td>@ing.Kcal_100g</td>
+                            <td>@ing.Protein_100g g</td>
+                            <td>@ing.Fat_100g g</td>
+                            <td>@ing.Carbs_100g g</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script>
+(function() {
+    const searchInput = document.getElementById('ingredientSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('#ingredientTable tbody tr').forEach(row => {
+                row.style.display = !q || row.getAttribute('data-name').includes(q) ? '' : 'none';
+            });
+        });
+    }
+})();
+</script>
+}

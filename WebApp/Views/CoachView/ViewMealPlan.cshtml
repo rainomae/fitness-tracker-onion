@@ -1,0 +1,101 @@
+@using App.Domain.Identity
+@using App.DTO.v1
+@{
+    ViewData["Title"] = App.Resources.Views.Home.MealPlanTitleCoach;
+    var plan = ViewBag.Plan as MealPlanWithMealsDto;
+    var meals = ViewBag.Meals as List<MealWithIngredientsDto> ?? new();
+    var trainee = ViewBag.Trainee as AppUser;
+}
+
+<div class="mb-4">
+    <a asp-action="TraineeDetail" asp-route-traineeId="@plan!.UserId" class="text-decoration-none d-inline-flex align-items-center gap-1" style="font-size:.8125rem">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        @App.Resources.Views.Home.BackToLabel @trainee?.FirstName @trainee?.LastName
+    </a>
+</div>
+
+<div class="ft-page-header">
+    <div>
+        <h2>@plan.MealPlanName</h2>
+        <p>@plan.Since.ToString("d/M/yyyy") - @(plan.Until?.ToString("d/M/yyyy") ?? App.Resources.Views.Home.OngoingPlan) &middot; @App.Resources.Views.Home.ForLabel @trainee?.FirstName @trainee?.LastName</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="EditMealPlan" asp-route-id="@plan.Id" class="btn btn-outline-dark btn-sm">@App.Resources.Views.Home.Edit</a>
+        <button type="button" class="btn btn-outline-danger btn-sm" id="deletePlanBtn">@App.Resources.Views.Home.Delete</button>
+    </div>
+</div>
+
+@if (plan.MealPlanDesc != null)
+{
+    <p class="text-muted mb-3">@plan.MealPlanDesc</p>
+}
+
+<div class="row g-3 mb-3">
+    @if (plan.DailyKcalTarget.HasValue)
+    {
+        <div class="col-auto"><span class="badge bg-dark">@plan.DailyKcalTarget kcal/day</span></div>
+    }
+    @if (plan.DailyProteinTarget.HasValue)
+    {
+        <div class="col-auto"><span class="badge bg-dark">@plan.DailyProteinTarget g protein/day</span></div>
+    }
+</div>
+
+@if (plan.MealNutritionDesc != null)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h6 class="fw-bold mb-1">@App.Resources.Views.Home.NutritionNotesHeader</h6>
+            <p class="text-muted small mb-0">@plan.MealNutritionDesc</p>
+        </div>
+    </div>
+}
+
+@foreach (var meal in meals)
+{
+    <div class="card mb-3">
+        <div class="card-header fw-bold">@meal.MealName</div>
+        @if (meal.Ingredients.Any())
+        {
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>@App.Resources.Views.Home.IngredientHeader</th><th>@App.Resources.Views.Home.AmountHeader</th><th>@App.Resources.Views.Home.KcalHeader</th><th>@App.Resources.Views.Home.ProteinHeader</th><th>@App.Resources.Views.Home.FatHeader</th><th>@App.Resources.Views.Home.CarbsHeader</th></tr></thead>
+                    <tbody>
+                        @foreach (var iim in meal.Ingredients)
+                        {
+                            var f = iim.Amount / 100m;
+                            <tr>
+                                <td class="fw-medium">@iim.IngredientName</td>
+                                <td>@iim.Amount g</td>
+                                <td>@((iim.Kcal_100g * f).ToString("F0"))</td>
+                                <td>@((iim.Protein_100g * f).ToString("F1"))g</td>
+                                <td>@((iim.Fat_100g * f).ToString("F1"))g</td>
+                                <td>@((iim.Carbs_100g * f).ToString("F1"))g</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="card-body"><small class="text-muted">@App.Resources.Views.Home.NoIngredients</small></div>
+        }
+    </div>
+}
+
+@if (!meals.Any())
+{
+    <div class="alert alert-info">@App.Resources.Views.Home.NoMealsInPlanCoach</div>
+}
+
+@section Scripts {
+<script>
+document.getElementById('deletePlanBtn')?.addEventListener('click', async function() {
+    if (!confirm('@App.Resources.Views.Home.ConfirmDeleteMp')) return;
+    var res = await fetch('@Url.Action("DeleteMealPlan", "CoachView")?id=@plan.Id', { method: 'POST', credentials: 'same-origin' });
+    if (res.ok) window.location.href = '@Url.Action("TraineeDetail", "CoachView", new { traineeId = plan.UserId })';
+    else alert('@App.Resources.Views.Home.ErrorPrefix ' + res.status);
+});
+</script>
+}

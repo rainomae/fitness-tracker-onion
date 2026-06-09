@@ -1,0 +1,266 @@
+@model WebApp.ViewModels.WorkoutIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Workouts;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Workouts</h2>
+        <p>@App.Resources.Views.Home.WorkoutsSubtitle</p>
+    </div>
+    <a asp-action="LogWorkout" class="btn btn-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogWorkout
+    </a>
+</div>
+
+<ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "plan" ? "active" : "")"
+           asp-action="Index" asp-route-tab="plan">@App.Resources.Views.Home.TrainingPlanTab</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "history" ? "active" : "")"
+           asp-action="Index" asp-route-tab="history">@App.Resources.Views.Home.WorkoutHistory</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link @(Model.ActiveTab == "library" ? "active" : "")"
+           asp-action="Index" asp-route-tab="library">@App.Resources.Views.Home.ExerciseLibrary</a>
+    </li>
+</ul>
+
+@if (Model.ActiveTab == "plan")
+{
+    @if (!Model.ActivePlans.Any())
+    {
+        <div class="alert alert-info">@App.Resources.Views.Home.NoActiveTrainingPlan</div>
+    }
+    @foreach (var pww in Model.ActivePlans)
+    {
+        var isActive = pww.Since <= DateTime.UtcNow && (pww.Until == null || pww.Until >= DateTime.UtcNow);
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold">@pww.WorkoutPlanName</span>
+                    @if (isActive) { <span class="badge bg-success">@App.Resources.Views.Home.Active</span> }
+                    else { <span class="badge bg-secondary">@App.Resources.Views.Home.Inactive</span> }
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <a asp-action="AddWorkoutToPlan" asp-route-planId="@pww.Id" class="btn btn-sm btn-outline-dark">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.25rem;vertical-align:-1px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                        @App.Resources.Views.Home.AddWorkoutBtn
+                    </a>
+                    <small class="text-muted">
+                        @pww.Since.ToString("d/M/yyyy") - @(pww.Until?.ToString("d/M/yyyy") ?? App.Resources.Views.Home.OngoingPlan)
+                    </small>
+                </div>
+            </div>
+            <div class="card-body">
+                @if (pww.WorkoutPlanDesc != null)
+                {
+                    <p class="text-muted small mb-3">@pww.WorkoutPlanDesc</p>
+                }
+                @if (!pww.Workouts.Any())
+                {
+                    <p class="text-muted small mb-0">@App.Resources.Views.Home.NoWorkoutsInPlan</p>
+                }
+                @foreach (var ww in pww.Workouts)
+                {
+                    <div class="mb-3">
+                        <h6 class="fw-bold mb-2">@ww.WorkoutName</h6>
+                        @foreach (var ex in ww.Exercises)
+                        {
+                            <div class="d-flex justify-content-between align-items-center py-2" style="border-bottom:1px solid var(--gray-100)">
+                                <div>
+                                    <span class="fw-medium">@ex.ExerciseName</span>
+                                    <small class="text-muted ms-1">(@ex.ExerciseType)</small>
+                                </div>
+                                <span class="badge" style="background:var(--gray-100);color:var(--gray-600)">@ex.Sets x @ex.Reps &#64; @ex.Weight kg</span>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else if (Model.ActiveTab == "history")
+{
+    <form method="get" class="card mb-3">
+        <div class="card-body py-2">
+            <input type="hidden" name="tab" value="history" />
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.Search</label>
+                    <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.WorkoutSearchPlaceholder" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.From</label>
+                    <input type="date" name="dateFrom" value="@Model.DateFrom" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.To</label>
+                    <input type="date" name="dateTo" value="@Model.DateTo" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-dark btn-sm flex-grow-1">@App.Resources.Views.Home.Filter</button>
+                    <a asp-action="Index" asp-route-tab="history" class="btn btn-outline-secondary btn-sm">@App.Resources.Views.Home.Clear</a>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.RecentEntries.Any())
+    {
+        <div class="alert alert-info">@App.Resources.Views.Home.NoWorkoutHistory</div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="list-group list-group-flush">
+                @foreach (var we in Model.RecentEntries)
+                {
+                    <div class="list-group-item workout-expandable" style="cursor:pointer">
+                        <div class="d-flex justify-content-between align-items-center workout-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <svg class="expand-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s"><path d="m9 18 6-6-6-6"/></svg>
+                                <h6 class="mb-0 fw-bold">@we.WorkoutName</h6>
+                                @if (we.Sets != null && we.Sets.Any())
+                                {
+                                    <small class="text-muted">@we.Sets.Count @App.Resources.Views.Home.ExerciseCount</small>
+                                }
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <small class="text-muted">@we.Since.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
+                                <a asp-action="EditWorkoutEntry" asp-route-id="@we.Id"
+                                   class="btn btn-sm btn-outline-secondary py-0 px-1" title="@App.Resources.Views.Home.Edit" onclick="event.stopPropagation()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 delete-workout-btn"
+                                        data-id="@we.Id" title="@App.Resources.Views.Home.Delete" onclick="event.stopPropagation()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        @if (!string.IsNullOrEmpty(we.Notes))
+                        {
+                            <small class="text-muted d-block mt-1">@we.Notes</small>
+                        }
+                        @if (we.Feedbacks != null)
+                        {
+                            @foreach (var fb in we.Feedbacks)
+                            {
+                                <div class="ft-feedback-badge">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    <span><strong>@(fb.CoachName ?? App.Resources.Views.Home.CoachLabel):</strong> @fb.FeedbackContent</span>
+                                </div>
+                            }
+                        }
+                        <div class="workout-details" style="display:none;margin-top:.5rem;padding-top:.5rem;border-top:1px solid #f0f0f0">
+                            @if (we.Sets != null && we.Sets.Any())
+                            {
+                                <table class="table table-sm mb-0" style="font-size:.8125rem">
+                                    <thead><tr><th>@App.Resources.Views.Home.ExerciseHeader</th><th>@App.Resources.Views.Home.SetsHeader</th><th>@App.Resources.Views.Home.RepsHeader</th><th>@App.Resources.Views.Home.WeightHeader</th></tr></thead>
+                                    <tbody>
+                                        @foreach (var set in we.Sets)
+                                        {
+                                            <tr>
+                                                <td class="fw-medium">@set.ExerciseName</td>
+                                                <td>@set.Sets</td>
+                                                <td>@set.Reps</td>
+                                                <td>@set.Weight kg</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                            else
+                            {
+                                <small class="text-muted">@App.Resources.Views.Home.NoExercisesRecorded</small>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+}
+else if (Model.ActiveTab == "library")
+{
+    <div class="card mb-3">
+        <div class="card-body py-2">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <input type="text" id="librarySearch" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchExercises" />
+                </div>
+                <div class="col-md-4">
+                    <select id="libraryTypeFilter" class="form-select form-select-sm">
+                        <option value="">@App.Resources.Views.Home.AllTypes</option>
+                        @foreach (var t in Model.ExerciseTypes)
+                        {
+                            <option value="@t">@t</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3" id="libraryCards">
+        @foreach (var group in Model.Exercises.GroupBy(e => e.ExerciseType ?? "Other"))
+        {
+            <div class="col-md-4 library-group" data-type="@group.Key">
+                <div class="card">
+                    <div class="card-header fw-bold">@group.Key</div>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var ex in group)
+                        {
+                            <li class="list-group-item library-exercise" data-name="@ex.ExerciseName.ToLower()">
+                                <div class="fw-medium">@ex.ExerciseName</div>
+                                @if (!string.IsNullOrWhiteSpace(ex.ExerciseDesc))
+                                {
+                                    <div class="exercise-desc">@ex.ExerciseDesc</div>
+                                }
+                                <div class="exercise-muscles">
+                                    <span class="ft-muscle-tag">@(ex.ExerciseType ?? App.Resources.Views.Home.GeneralType)</span>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+<script>
+(function() {
+    const librarySearch = document.getElementById('librarySearch');
+    const libraryTypeFilter = document.getElementById('libraryTypeFilter');
+    if (!librarySearch) return;
+
+    function filterLibrary() {
+        const q = librarySearch.value.toLowerCase();
+        const type = libraryTypeFilter.value;
+
+        document.querySelectorAll('.library-group').forEach(group => {
+            const groupType = group.getAttribute('data-type');
+            if (type && groupType !== type) { group.style.display = 'none'; return; }
+
+            let anyVisible = false;
+            group.querySelectorAll('.library-exercise').forEach(item => {
+                const name = item.getAttribute('data-name');
+                const match = !q || name.includes(q);
+                item.style.display = match ? '' : 'none';
+                if (match) anyVisible = true;
+            });
+            group.style.display = anyVisible ? '' : 'none';
+        });
+    }
+
+    librarySearch.addEventListener('input', filterLibrary);
+    libraryTypeFilter.addEventListener('change', filterLibrary);
+})();
+</script>
+}

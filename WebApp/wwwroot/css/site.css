@@ -1,0 +1,1421 @@
+/* =============================================================================
+   FITNESS & NUTRITION TRACKER — DESIGN SYSTEM
+   Inspired by modern SaaS dashboards (Linear, Vercel, Stripe)
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   1. DESIGN TOKENS
+   --------------------------------------------------------------------------- */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #dbeafe;
+    --primary-subtle: #eff6ff;
+
+    --accent: #10b981;
+    --accent-hover: #059669;
+    --accent-light: #d1fae5;
+
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --danger-light: #fee2e2;
+    --warning: #f59e0b;
+    --warning-light: #fef3c7;
+    --success: #22c55e;
+    --success-light: #dcfce7;
+    --info: #3b82f6;
+    --info-light: #dbeafe;
+
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+
+    --sidebar-width: 260px;
+    --topbar-height: 56px;
+    --radius: 8px;
+    --radius-lg: 12px;
+
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.05);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+
+    --ease: 150ms cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   2. BASE / RESET
+   --------------------------------------------------------------------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html { font-size: 15px; }
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+a { color: var(--primary); text-decoration: none; transition: color var(--ease); }
+a:hover { color: var(--primary-hover); }
+
+::selection { background: var(--primary-light); color: var(--gray-900); }
+
+/* ---------------------------------------------------------------------------
+   3. LAYOUT — SIDEBAR + TOPBAR (authenticated)
+   --------------------------------------------------------------------------- */
+
+/* App wrapper */
+.ft-app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.ft-sidebar {
+    width: var(--sidebar-width);
+    background: var(--gray-900);
+    color: var(--gray-300);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    transition: transform 300ms ease;
+}
+
+.ft-sidebar-brand {
+    padding: 1.125rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.ft-sidebar-brand-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--primary), #60a5fa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ft-sidebar-brand-icon svg { width: 20px; height: 20px; color: #fff; }
+
+.ft-sidebar-brand-name {
+    font-size: .9375rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -.01em;
+}
+
+.ft-sidebar-section {
+    padding: .75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.ft-sidebar-section:last-child { border-bottom: none; }
+
+.ft-sidebar-label {
+    font-size: .6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--gray-500);
+    padding: .5rem 1.25rem .375rem;
+}
+
+.ft-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    padding: .5rem 1.25rem;
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: all var(--ease);
+    border-left: 3px solid transparent;
+    position: relative;
+}
+
+.ft-sidebar-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+.ft-sidebar-link.active {
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    border-left-color: var(--primary);
+}
+
+.ft-sidebar-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: .7;
+}
+
+.ft-sidebar-link:hover svg,
+.ft-sidebar-link.active svg { opacity: 1; }
+
+/* Main wrapper (everything right of sidebar) */
+.ft-main-wrapper {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Topbar */
+.ft-topbar {
+    height: var(--topbar-height);
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.ft-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.ft-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.ft-topbar-title {
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.ft-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: .375rem;
+    border-radius: var(--radius);
+    color: var(--gray-600);
+    cursor: pointer;
+    transition: background var(--ease);
+}
+
+.ft-menu-toggle:hover { background: var(--gray-100); }
+
+.ft-menu-toggle svg { width: 22px; height: 22px; }
+
+/* Main content area */
+.ft-main {
+    flex: 1;
+    padding: 1.5rem;
+    max-width: 1400px;
+    width: 100%;
+}
+
+/* Footer */
+.ft-footer {
+    padding: 1rem 1.5rem;
+    font-size: .75rem;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+    margin-top: auto;
+}
+
+/* Sidebar overlay (mobile) */
+.ft-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 1035;
+    backdrop-filter: blur(2px);
+}
+
+/* Responsive sidebar */
+@media (max-width: 991.98px) {
+    .ft-sidebar {
+        transform: translateX(-100%);
+    }
+    .ft-sidebar.open {
+        transform: translateX(0);
+    }
+    .ft-sidebar.open ~ .ft-sidebar-overlay,
+    .ft-sidebar-overlay.show {
+        display: block;
+    }
+    .ft-main-wrapper {
+        margin-left: 0;
+    }
+    .ft-menu-toggle {
+        display: flex;
+    }
+    .ft-main {
+        padding: 1rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   4. LAYOUT — AUTH PAGES (unauthenticated)
+   --------------------------------------------------------------------------- */
+.ft-auth-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--gray-50) 0%, #fff 50%, var(--primary-subtle) 100%);
+}
+
+.ft-auth-topbar {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: rgba(255,255,255,.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.ft-auth-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    text-decoration: none;
+    color: var(--gray-900);
+    font-weight: 700;
+    font-size: .9375rem;
+}
+
+.ft-auth-topbar-brand .ft-sidebar-brand-icon {
+    width: 30px;
+    height: 30px;
+}
+
+.ft-auth-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ft-auth-topbar-links a {
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+    padding: .375rem .75rem;
+    border-radius: var(--radius);
+    transition: all var(--ease);
+}
+
+.ft-auth-topbar-links a:hover {
+    color: var(--gray-900);
+    background: var(--gray-100);
+}
+
+.ft-auth-topbar-links .ft-auth-btn-primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.ft-auth-topbar-links .ft-auth-btn-primary:hover {
+    background: var(--primary-hover);
+    color: #fff;
+}
+
+.ft-auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.ft-auth-card {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200);
+    padding: 2rem;
+}
+
+.ft-auth-card h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: .375rem;
+}
+
+.ft-auth-card .ft-auth-subtitle {
+    color: var(--gray-500);
+    font-size: .875rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   5. PAGE HEADER
+   --------------------------------------------------------------------------- */
+.ft-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.ft-page-header h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0;
+    line-height: 1.3;
+}
+
+.ft-page-header p {
+    font-size: .875rem;
+    color: var(--gray-500);
+    margin: .25rem 0 0;
+}
+
+/* ---------------------------------------------------------------------------
+   6. BOOTSTRAP OVERRIDES — CARDS
+   --------------------------------------------------------------------------- */
+.card {
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    background: #fff;
+    transition: box-shadow var(--ease), transform var(--ease);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.card-header {
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    padding: .875rem 1.25rem;
+    font-weight: 600;
+    font-size: .875rem;
+    color: var(--gray-700);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-footer {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    padding: .875rem 1.25rem;
+}
+
+/* Stat card enhancements */
+.ft-stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.ft-stat-card .card-body {
+    padding: 1.25rem;
+}
+
+.ft-stat-card .ft-stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ft-stat-card .ft-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ft-stat-icon-blue { background: var(--primary-light); color: var(--primary); }
+.ft-stat-icon-green { background: var(--accent-light); color: var(--accent); }
+.ft-stat-icon-amber { background: var(--warning-light); color: var(--warning); }
+.ft-stat-icon-red { background: var(--danger-light); color: var(--danger); }
+
+.ft-stat-card .ft-stat-value {
+    font-size: 1.625rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    line-height: 1.2;
+    margin-top: .5rem;
+}
+
+.ft-stat-card .ft-stat-label {
+    font-size: .8125rem;
+    color: var(--gray-500);
+    font-weight: 500;
+}
+
+.ft-stat-card .ft-stat-sub {
+    font-size: .75rem;
+    color: var(--gray-400);
+    margin-top: .25rem;
+}
+
+.ft-stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------------------
+   7. BOOTSTRAP OVERRIDES — BUTTONS
+   --------------------------------------------------------------------------- */
+.btn {
+    font-weight: 500;
+    font-size: .875rem;
+    border-radius: var(--radius);
+    padding: .5rem 1rem;
+    transition: all var(--ease);
+    border: 1px solid transparent;
+    line-height: 1.5;
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.btn-sm {
+    font-size: .8125rem;
+    padding: .3125rem .75rem;
+}
+
+/* Restyle btn-dark as primary blue */
+.btn-dark,
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+
+.btn-dark:hover,
+.btn-dark:focus,
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-dark,
+.btn-outline-secondary {
+    background: #fff;
+    border-color: var(--gray-300);
+    color: var(--gray-700);
+}
+
+.btn-outline-dark:hover,
+.btn-outline-secondary:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+    color: var(--gray-900);
+}
+
+.btn-outline-danger {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: transparent;
+}
+
+.btn-outline-danger:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+}
+
+.btn-success {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-success:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* ---------------------------------------------------------------------------
+   8. BOOTSTRAP OVERRIDES — FORMS
+   --------------------------------------------------------------------------- */
+.form-control,
+.form-select {
+    border-radius: var(--radius);
+    border-color: var(--gray-300);
+    font-size: .875rem;
+    padding: .5rem .75rem;
+    transition: border-color var(--ease), box-shadow var(--ease);
+    color: var(--gray-800);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.form-label {
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: .375rem;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px var(--primary-light);
+    border-color: var(--primary);
+}
+
+.form-control::placeholder {
+    color: var(--gray-400);
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* ---------------------------------------------------------------------------
+   9. BOOTSTRAP OVERRIDES — TABLES
+   --------------------------------------------------------------------------- */
+.table {
+    font-size: .875rem;
+    margin-bottom: 0;
+}
+
+.table > thead > tr > th {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--gray-500);
+    background: var(--gray-50);
+    border-bottom: 1px solid var(--gray-200);
+    padding: .75rem 1rem;
+    white-space: nowrap;
+}
+
+.table > tbody > tr > td {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--gray-100);
+    color: var(--gray-700);
+    vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover > td {
+    background: var(--gray-50);
+}
+
+.table > tbody > tr:last-child > td {
+    border-bottom: none;
+}
+
+/* ---------------------------------------------------------------------------
+   10. BOOTSTRAP OVERRIDES — TABS
+   --------------------------------------------------------------------------- */
+.nav-tabs {
+    border-bottom: 1px solid var(--gray-200);
+    gap: .25rem;
+}
+
+.nav-tabs .nav-link {
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--gray-500);
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: .625rem 1rem;
+    border-radius: 0;
+    transition: all var(--ease);
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--gray-700);
+    border-bottom-color: var(--gray-300);
+    background: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+    background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   11. BOOTSTRAP OVERRIDES — PROGRESS
+   --------------------------------------------------------------------------- */
+.progress {
+    border-radius: 99px;
+    background: var(--gray-100);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 600ms ease;
+}
+
+.progress-bar.bg-success {
+    background: var(--accent) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   12. BOOTSTRAP OVERRIDES — ALERTS
+   --------------------------------------------------------------------------- */
+.alert {
+    border-radius: var(--radius);
+    font-size: .875rem;
+    border: none;
+    border-left: 4px solid;
+    padding: .875rem 1rem;
+}
+
+.alert-info {
+    background: var(--info-light);
+    border-left-color: var(--info);
+    color: #1e40af;
+}
+
+.alert-warning {
+    background: var(--warning-light);
+    border-left-color: var(--warning);
+    color: #92400e;
+}
+
+.alert-danger {
+    background: var(--danger-light);
+    border-left-color: var(--danger);
+    color: #991b1b;
+}
+
+.alert-success {
+    background: var(--success-light);
+    border-left-color: var(--success);
+    color: #166534;
+}
+
+/* ---------------------------------------------------------------------------
+   13. BOOTSTRAP OVERRIDES — BADGES
+   --------------------------------------------------------------------------- */
+.badge {
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .25rem .625rem;
+    border-radius: 99px;
+    letter-spacing: .01em;
+}
+
+.badge.bg-success {
+    background: var(--accent-light) !important;
+    color: var(--accent-hover) !important;
+}
+
+.badge.bg-danger {
+    background: var(--danger-light) !important;
+    color: var(--danger-hover) !important;
+}
+
+.badge.bg-warning {
+    background: var(--warning-light) !important;
+    color: #92400e !important;
+}
+
+/* ---------------------------------------------------------------------------
+   14. BOOTSTRAP OVERRIDES — LIST GROUPS
+   --------------------------------------------------------------------------- */
+.list-group-item {
+    border-color: var(--gray-100);
+    padding: .875rem 1.25rem;
+    font-size: .875rem;
+    transition: background var(--ease);
+}
+
+.list-group-item:hover {
+    background: var(--gray-50);
+}
+
+/* ---------------------------------------------------------------------------
+   15. BOOTSTRAP OVERRIDES — DROPDOWNS
+   --------------------------------------------------------------------------- */
+.dropdown-menu {
+    border-radius: var(--radius);
+    border-color: var(--gray-200);
+    box-shadow: var(--shadow-lg);
+    padding: .375rem;
+    font-size: .8125rem;
+}
+
+.dropdown-item {
+    border-radius: 6px;
+    padding: .5rem .75rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    transition: all var(--ease);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: var(--gray-100);
+    color: var(--gray-900);
+}
+
+.dropdown-divider {
+    border-color: var(--gray-100);
+    margin: .25rem 0;
+}
+
+/* ---------------------------------------------------------------------------
+   16. TOPBAR USER DROPDOWN
+   --------------------------------------------------------------------------- */
+.ft-user-btn {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: none;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: .3125rem .75rem .3125rem .5rem;
+    font-size: .8125rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all var(--ease);
+    text-decoration: none;
+}
+
+.ft-user-btn:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-900);
+}
+
+.ft-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 99px;
+    background: linear-gradient(135deg, var(--primary), #818cf8);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Language dropdown */
+.ft-lang-btn {
+    background: none;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: .3125rem .625rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    cursor: pointer;
+    transition: all var(--ease);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+}
+
+.ft-lang-btn:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    color: var(--gray-700);
+}
+
+/* ---------------------------------------------------------------------------
+   17. CARDS WITH COLORED LEFT BORDER (for coach cards, etc.)
+   --------------------------------------------------------------------------- */
+.card.border-success {
+    border-color: var(--accent) !important;
+    border-left: 3px solid var(--accent) !important;
+}
+
+/* ---------------------------------------------------------------------------
+   18. EMPTY STATES
+   --------------------------------------------------------------------------- */
+.ft-empty {
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+
+.ft-empty-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--gray-300);
+    margin: 0 auto .75rem;
+}
+
+.ft-empty h6 {
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: .375rem;
+}
+
+.ft-empty p {
+    font-size: .875rem;
+    color: var(--gray-500);
+    max-width: 360px;
+    margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+   19. TEXT UTILITIES
+   --------------------------------------------------------------------------- */
+.text-muted {
+    color: var(--gray-500) !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--gray-900);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h2 { font-size: 1.5rem; font-weight: 700; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: .875rem; }
+
+small, .small { font-size: .8125rem; }
+
+/* ---------------------------------------------------------------------------
+   20. MISC
+   --------------------------------------------------------------------------- */
+
+/* Card title override */
+.card-title {
+    font-weight: 600;
+    font-size: .9375rem;
+    color: var(--gray-900);
+}
+
+/* Nicer border-bottom items */
+.border-bottom { border-bottom-color: var(--gray-100) !important; }
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* Sidebar scrollbar */
+.ft-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); }
+.ft-sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.25); }
+
+/* Responsive text on smaller screens */
+@media (max-width: 575.98px) {
+    .ft-stat-card .ft-stat-value { font-size: 1.375rem; }
+    .ft-page-header h2 { font-size: 1.25rem; }
+    .ft-page-header { flex-direction: column; }
+}
+
+/* Focus visible for accessibility */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Smooth page transitions */
+.ft-main { animation: fadeIn 200ms ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------------------------------
+   21. TOAST NOTIFICATIONS
+   --------------------------------------------------------------------------- */
+.ft-toast-container {
+    position: fixed;
+    top: calc(var(--topbar-height) + 12px);
+    right: 1rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    pointer-events: none;
+}
+
+.ft-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    background: #fff;
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: .75rem 1rem;
+    min-width: 280px;
+    max-width: 400px;
+    font-size: .875rem;
+    color: var(--gray-800);
+    animation: ftToastIn 300ms ease forwards;
+}
+
+.ft-toast.ft-toast-error { border-left-color: var(--danger); }
+.ft-toast.ft-toast-warning { border-left-color: var(--warning); }
+.ft-toast.ft-toast-info { border-left-color: var(--primary); }
+
+.ft-toast-icon { flex-shrink: 0; width: 18px; height: 18px; }
+.ft-toast-icon.success { color: var(--accent); }
+.ft-toast-icon.error { color: var(--danger); }
+.ft-toast-icon.warning { color: var(--warning); }
+.ft-toast-icon.info { color: var(--primary); }
+
+.ft-toast-msg { flex: 1; font-weight: 500; }
+
+.ft-toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gray-400);
+    padding: 2px;
+    line-height: 1;
+    font-size: 1rem;
+    transition: color var(--ease);
+}
+.ft-toast-close:hover { color: var(--gray-700); }
+
+.ft-toast-undo {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: .8125rem;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background var(--ease);
+}
+.ft-toast-undo:hover { background: var(--primary-light); }
+
+.ft-toast.removing { animation: ftToastOut 200ms ease forwards; }
+
+@keyframes ftToastIn {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ftToastOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+/* ---------------------------------------------------------------------------
+   22. CONFIRMATION MODAL
+   --------------------------------------------------------------------------- */
+.ft-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    backdrop-filter: blur(2px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: ftFadeIn 150ms ease;
+}
+
+.ft-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200);
+    width: 100%;
+    max-width: 400px;
+    padding: 1.5rem;
+    animation: ftScaleIn 200ms ease;
+}
+
+.ft-modal-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto .75rem;
+}
+
+.ft-modal-icon.danger { background: var(--danger-light); color: var(--danger); }
+.ft-modal-icon.warning { background: var(--warning-light); color: var(--warning); }
+
+.ft-modal h4 {
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: .375rem;
+}
+
+.ft-modal p {
+    text-align: center;
+    color: var(--gray-500);
+    font-size: .875rem;
+    margin-bottom: 1.25rem;
+}
+
+.ft-modal-actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.ft-modal-actions .btn { flex: 1; }
+
+@keyframes ftFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes ftScaleIn {
+    from { opacity: 0; transform: scale(.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------------------------------------------------------------------------
+   23. BREADCRUMBS
+   --------------------------------------------------------------------------- */
+.ft-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    font-size: .8125rem;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.ft-breadcrumb a {
+    color: var(--gray-500);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--ease);
+}
+
+.ft-breadcrumb a:hover { color: var(--primary); }
+
+.ft-breadcrumb-sep {
+    color: var(--gray-300);
+    font-size: .75rem;
+}
+
+.ft-breadcrumb-current {
+    color: var(--gray-700);
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------------
+   24. GOAL PROGRESS SLIDER
+   --------------------------------------------------------------------------- */
+.ft-range-group {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex: 1;
+}
+
+.ft-range-group input[type="range"] {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--gray-200);
+    border-radius: 99px;
+    outline: none;
+}
+
+.ft-range-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+.ft-range-group input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+
+.ft-range-value {
+    min-width: 60px;
+    text-align: center;
+    font-weight: 600;
+    font-size: .875rem;
+    color: var(--gray-700);
+}
+
+/* ---------------------------------------------------------------------------
+   25. QUICK-LOG BUTTONS (Dashboard)
+   --------------------------------------------------------------------------- */
+.ft-quick-actions {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-top: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--gray-100);
+}
+
+.ft-quick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: .375rem .625rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: all var(--ease);
+}
+
+.ft-quick-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.ft-quick-btn svg { width: 12px; height: 12px; }
+
+/* ---------------------------------------------------------------------------
+   26. COACH FEEDBACK BADGE
+   --------------------------------------------------------------------------- */
+.ft-feedback-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    background: var(--info-light);
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+    border-radius: var(--radius);
+    padding: .375rem .625rem;
+    font-size: .8125rem;
+    margin-top: .5rem;
+}
+
+.ft-feedback-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ---------------------------------------------------------------------------
+   27. MOBILE TOUCH TARGETS
+   --------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    .btn-sm {
+        min-height: 44px;
+        min-width: 44px;
+        padding: .5rem .75rem;
+        font-size: .875rem;
+    }
+
+    .workout-expandable .btn,
+    .meal-expandable .btn,
+    .list-group-item .btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .workout-expandable .workout-header,
+    .meal-expandable .meal-header {
+        min-height: 48px;
+    }
+
+    .nav-tabs .nav-link {
+        padding: .75rem 1rem;
+        min-height: 44px;
+    }
+
+    .ft-sidebar-link {
+        padding: .75rem 1.25rem;
+        min-height: 44px;
+    }
+
+    .form-control-sm, .form-select-sm {
+        min-height: 44px;
+        font-size: .875rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   28. INLINE VALIDATION
+   --------------------------------------------------------------------------- */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger);
+    box-shadow: none;
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px var(--danger-light);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.ft-field-error {
+    font-size: .75rem;
+    color: var(--danger);
+    margin-top: .25rem;
+    display: none;
+}
+
+.ft-field-error.show { display: block; }
+
+/* ---------------------------------------------------------------------------
+   29. KEYBOARD SHORTCUT HINTS
+   --------------------------------------------------------------------------- */
+.ft-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    font-size: .6875rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    font-family: inherit;
+    line-height: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   30. CHART CONTAINER
+   --------------------------------------------------------------------------- */
+.ft-chart-container {
+    position: relative;
+    height: 200px;
+    margin-bottom: 1rem;
+}
+
+.ft-chart-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ---------------------------------------------------------------------------
+   31. EXERCISE LIBRARY DESCRIPTIONS
+   --------------------------------------------------------------------------- */
+.library-exercise {
+    transition: background var(--ease);
+}
+
+.library-exercise .exercise-desc {
+    font-size: .75rem;
+    color: var(--gray-400);
+    margin-top: .125rem;
+}
+
+.library-exercise .exercise-muscles {
+    display: flex;
+    gap: .25rem;
+    margin-top: .25rem;
+    flex-wrap: wrap;
+}
+
+.ft-muscle-tag {
+    font-size: .6875rem;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: .125rem .375rem;
+    border-radius: 99px;
+    font-weight: 500;
+}

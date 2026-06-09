@@ -1,0 +1,138 @@
+@model WebApp.ViewModels.CoachesIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.MyCoaches;
+
+    string Initials(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return "";
+        var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var first = parts.Length > 0 && parts[0].Length > 0 ? parts[0][0].ToString() : "";
+        var last = parts.Length > 1 && parts[1].Length > 0 ? parts[1][0].ToString() : "";
+        return $"{first}{last}";
+    }
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.MyCoaches</h2>
+        <p>@App.Resources.Views.Home.MyCoachesSubtitle</p>
+    </div>
+</div>
+
+@{
+    var acceptedRelations = Model.MyRelations.Where(r => r.IsAccepted).ToList();
+    var pendingRelations = Model.MyRelations.Where(r => !r.IsAccepted).ToList();
+}
+
+@if (pendingRelations.Any())
+{
+    <h5 class="mb-3">@App.Resources.Views.Home.PendingRequests</h5>
+    <div class="row g-3 mb-4">
+        @foreach (var rel in pendingRelations)
+        {
+            <div class="col-md-4">
+                <div class="card" style="border-left:3px solid var(--warning, #f59e0b)">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="ft-user-avatar" style="width:36px;height:36px;font-size:.75rem">@Initials(rel.CoachName)</div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">@rel.CoachName</h6>
+                                    <small class="text-muted">@rel.CoachEmail</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning text-dark">@App.Resources.Views.Home.Pending</span>
+                        </div>
+                        <small class="text-muted d-block mt-3">@App.Resources.Views.Home.Requested @rel.StartTime.ToString("d/M/yyyy")</small>
+                        <form asp-action="Disconnect" method="post" class="mt-2">
+                            <input type="hidden" name="relationId" value="@rel.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-secondary w-100"
+                                    onclick="return confirm('@App.Resources.Views.Home.ConfirmCancelRequest')">
+                                @App.Resources.Views.Home.CancelRequest
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (acceptedRelations.Any())
+{
+    <h5 class="mb-3">@App.Resources.Views.Home.ConnectedCoaches</h5>
+    <div class="row g-3 mb-4">
+        @foreach (var rel in acceptedRelations)
+        {
+            <div class="col-md-4">
+                <div class="card" style="border-left:3px solid var(--accent)">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="ft-user-avatar" style="width:36px;height:36px;font-size:.75rem">@Initials(rel.CoachName)</div>
+                                <div>
+                                    <h6 class="fw-bold mb-0">@rel.CoachName</h6>
+                                    <small class="text-muted">@rel.CoachEmail</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success">@App.Resources.Views.Home.Active</span>
+                        </div>
+                        <small class="text-muted d-block mt-3">@App.Resources.Views.Home.ConnectedSince @rel.StartTime.ToString("d/M/yyyy")</small>
+                        <form asp-action="Disconnect" method="post" class="mt-2">
+                            <input type="hidden" name="relationId" value="@rel.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger w-100"
+                                    onclick="return confirm('@App.Resources.Views.Home.ConfirmDisconnect')">
+                                @App.Resources.Views.Home.Disconnect
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<h5 class="mb-3">@App.Resources.Views.Home.AvailableCoaches</h5>
+
+@if (!Model.AvailableCoaches.Any())
+{
+    <div class="alert alert-info">@App.Resources.Views.Home.NoCoachesAvailable</div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var card in Model.AvailableCoaches)
+        {
+            <div class="col-md-4">
+                <div class="card @(card.IsConnected ? "opacity-75" : "")">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="ft-user-avatar" style="width:36px;height:36px;font-size:.75rem">
+                                @(card.FirstName?.Length > 0 ? card.FirstName[0].ToString() : "")@(card.LastName?.Length > 0 ? card.LastName[0].ToString() : "")
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">@card.FirstName @card.LastName</h6>
+                                <small class="text-muted">@card.Email</small>
+                            </div>
+                        </div>
+                        @if (card.IsConnected)
+                        {
+                            <button class="btn btn-sm btn-success w-100" disabled>@App.Resources.Views.Home.Connected</button>
+                        }
+                        else if (card.IsPending)
+                        {
+                            <button class="btn btn-sm btn-warning w-100" disabled>@App.Resources.Views.Home.RequestPending</button>
+                        }
+                        else
+                        {
+                            <form asp-action="Connect" method="post">
+                                <input type="hidden" name="coachId" value="@card.CoachId" />
+                                <button type="submit" class="btn btn-sm btn-dark w-100">@App.Resources.Views.Home.SendRequest</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

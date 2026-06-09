@@ -1,0 +1,65 @@
+@model App.DTO.v1.GoalDto
+@{
+    ViewData["Title"] = Model.GoalName.ToString();
+    var pct = Model.GoalTargetAmount > 0
+        ? (int)Math.Min(100, Model.GoalCurrentAmount / Model.GoalTargetAmount * 100)
+        : 0;
+}
+
+<nav class="ft-breadcrumb">
+    <a asp-controller="Goals" asp-action="Index">@App.Resources.Views.Home.Goals</a>
+    <span class="ft-breadcrumb-sep">/</span>
+    <span class="ft-breadcrumb-current">@Model.GoalName.ToString()</span>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>@Model.GoalName.ToString()</span>
+                @if (Model.IsCompleted)
+                {
+                    <span class="badge" style="background:var(--accent);color:#fff">@App.Resources.Views.Home.CompletedGoalsHeader</span>
+                }
+            </div>
+            <div class="card-body">
+                @if (Model.GoalDesc != null)
+                {
+                    <p class="text-muted">@Model.GoalDesc.ToString()</p>
+                }
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <small class="text-muted d-block">@App.Resources.Views.Home.GoalType</small>
+                        <span class="fw-medium">@(Model.GoalType ?? "—")</span>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted d-block">@App.Resources.Views.Home.Progress</small>
+                        <span class="fw-medium">@Model.GoalCurrentAmount / @Model.GoalTargetAmount (@pct%)</span>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted d-block">@App.Resources.Views.Home.StartDate</small>
+                        <span class="fw-medium">@Model.StartLine.ToLocalTime().ToString("d/M/yyyy")</span>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted d-block">@App.Resources.Views.Home.DeadlineLabel</small>
+                        <span class="fw-medium">@Model.Deadline.ToLocalTime().ToString("d/M/yyyy")</span>
+                    </div>
+                </div>
+
+                <div class="progress mb-3" style="height:8px">
+                    <div class="progress-bar" style="width:@pct%"></div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-outline-danger"
+                                onclick="return confirm('@App.Resources.Views.Home.ConfirmDelete')">@App.Resources.Views.Home.Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

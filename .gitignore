@@ -1,0 +1,20 @@
+## .NET
+bin/
+obj/
+out/
+
+## Rider / VS
+.idea/
+.vs/
+*.user
+*.suo
+
+## Secrets
+appsettings.*.json
+!appsettings.Development.json
+
+## Claude Code
+.claude/
+
+## MSBuild cache
+*.lscache

@@ -1,0 +1,62 @@
+@model WebApp.ViewModels.LogHealthViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.LogHealth;
+}
+
+<nav class="ft-breadcrumb">
+    <a asp-controller="Home" asp-action="Index">@App.Resources.Views.Home.Dashboard</a>
+    <span class="ft-breadcrumb-sep">/</span>
+    <a asp-controller="Health" asp-action="Index">@App.Resources.Views.Home.Health</a>
+    <span class="ft-breadcrumb-sep">/</span>
+    <span class="ft-breadcrumb-current">@App.Resources.Views.Home.LogHealth</span>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">@App.Resources.Views.Home.LogHealthDataTitle</div>
+            <div class="card-body">
+                <form asp-action="LogHealth" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Since" class="form-label">@App.Resources.Views.Home.Date</label>
+                        <input asp-for="Since" type="date" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="BodyWeightKg" class="form-label">@App.Resources.Views.Home.BodyWeightKg</label>
+                        <input asp-for="BodyWeightKg" type="number" step="0.1" class="form-control" placeholder="e.g. 82.5" />
+                        <span asp-validation-for="BodyWeightKg" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="HoursOfSleep" class="form-label">@App.Resources.Views.Home.HoursOfSleep</label>
+                        <input asp-for="HoursOfSleep" type="number" step="0.5" class="form-control" placeholder="e.g. 7.5" />
+                        <span asp-validation-for="HoursOfSleep" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="RestingHeartRate" class="form-label">@App.Resources.Views.Home.RestingHeartRateBpm</label>
+                        <input asp-for="RestingHeartRate" type="number" class="form-control" placeholder="e.g. 60" />
+                        <span asp-validation-for="RestingHeartRate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FeelingOrGoal" class="form-label">@App.Resources.Views.Home.MoodNotesLabel</label>
+                        <input asp-for="FeelingOrGoal" class="form-control" placeholder="@App.Resources.Views.Home.MoodPlaceholder" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+                        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+    <data name="Workouts" xml:space="preserve"><value>Workouts</value></data>
+    <data name="Nutrition" xml:space="preserve"><value>Nutrition</value></data>
+    <data name="Health" xml:space="preserve"><value>Health</value></data>
+    <data name="Goals" xml:space="preserve"><value>Goals</value></data>
+    <data name="TodaysCalories" xml:space="preserve"><value>Today's Calories</value></data>
+    <data name="TodaysProtein" xml:space="preserve"><value>Today's Protein</value></data>
+    <data name="CurrentWeight" xml:space="preserve"><value>Current Weight</value></data>
+    <data name="SleepQuality" xml:space="preserve"><value>Sleep Quality</value></data>
+    <data name="ActiveTrainingPlan" xml:space="preserve"><value>Active Training Plan</value></data>
+    <data name="ActiveMealPlan" xml:space="preserve"><value>Active Meal Plan</value></data>
+    <data name="LogWorkout" xml:space="preserve"><value>Log Workout</value></data>
+    <data name="LogMeal" xml:space="preserve"><value>Log Meal</value></data>
+    <data name="LogHealth" xml:space="preserve"><value>Log Health Data</value></data>
+    <data name="NoDataYet" xml:space="preserve"><value>No data yet</value></data>
+    <data name="Welcome" xml:space="preserve"><value>Welcome</value></data>
+    <data name="CoachView" xml:space="preserve"><value>Coach View</value></data>
+    <data name="Admin" xml:space="preserve"><value>Admin</value></data>
+    <data name="Login" xml:space="preserve"><value>Login</value></data>
+    <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+    <data name="Register" xml:space="preserve"><value>Register</value></data>
+    <data name="Save" xml:space="preserve"><value>Save</value></data>
+    <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+    <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+    <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+    <data name="Create" xml:space="preserve"><value>Create</value></data>
+    <data name="Back" xml:space="preserve"><value>Back</value></data>
+    <data name="Name" xml:space="preserve"><value>Name</value></data>
+    <data name="Description" xml:space="preserve"><value>Description</value></data>
+    <data name="Type" xml:space="preserve"><value>Type</value></data>
+    <data name="Date" xml:space="preserve"><value>Date</value></data>
+    <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+    <data name="AdminPanel" xml:space="preserve"><value>Admin Panel</value></data>
+    <data name="ManageApplicationData" xml:space="preserve"><value>Manage application data</value></data>
+    <data name="Exercises" xml:space="preserve"><value>Exercises</value></data>
+    <data name="Ingredients" xml:space="preserve"><value>Ingredients</value></data>
+    <data name="Users" xml:space="preserve"><value>Users</value></data>
+    <data name="CoachTraineeRelations" xml:space="preserve"><value>Coach-Trainee Relations</value></data>
+    <data name="Manage" xml:space="preserve"><value>Manage</value></data>
+    <data name="MyCoaches" xml:space="preserve"><value>My Coaches</value></data>
+    <data name="Administration" xml:space="preserve"><value>Administration</value></data>
+    <data name="Coaching" xml:space="preserve"><value>Coaching</value></data>
+    <data name="Main" xml:space="preserve"><value>Main</value></data>
+    <data name="WelcomeBack" xml:space="preserve"><value>Welcome back</value></data>
+    <data name="SignInToYourAccount" xml:space="preserve"><value>Sign in to your FitTracker account</value></data>
+    <data name="Email" xml:space="preserve"><value>Email</value></data>
+    <data name="Password" xml:space="preserve"><value>Password</value></data>
+    <data name="RememberMe" xml:space="preserve"><value>Remember me</value></data>
+    <data name="SignIn" xml:space="preserve"><value>Sign in</value></data>
+    <data name="DontHaveAccount" xml:space="preserve"><value>Don't have an account?</value></data>
+    <data name="CreateAnAccount" xml:space="preserve"><value>Create an account</value></data>
+    <data name="StartTrackingJourney" xml:space="preserve"><value>Start tracking your fitness journey</value></data>
+    <data name="FirstName" xml:space="preserve"><value>First name</value></data>
+    <data name="LastName" xml:space="preserve"><value>Last name</value></data>
+    <data name="ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+    <data name="CreateAccount" xml:space="preserve"><value>Create account</value></data>
+    <data name="AlreadyHaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+    <data name="DashboardSubtitle" xml:space="preserve"><value>Here's your fitness overview for today</value></data>
+    <data name="LogHealthBtn" xml:space="preserve"><value>Log Health</value></data>
+    <data name="CreateGoalBtn" xml:space="preserve"><value>Create Goal</value></data>
+    <data name="GoalLabel" xml:space="preserve"><value>Goal</value></data>
+    <data name="TargetLabel" xml:space="preserve"><value>Target</value></data>
+    <data name="RestingHRLabel" xml:space="preserve"><value>Resting HR</value></data>
+    <data name="CoachLabel" xml:space="preserve"><value>Coach</value></data>
+    <data name="UntilLabel" xml:space="preserve"><value>Until</value></data>
+    <data name="DailyTargetLabel" xml:space="preserve"><value>Daily target</value></data>
+    <data name="View" xml:space="preserve"><value>View</value></data>
+    <data name="BrowseWorkouts" xml:space="preserve"><value>Browse Workouts</value></data>
+    <data name="BrowseNutrition" xml:space="preserve"><value>Browse Nutrition</value></data>
+    <data name="ProteinShort" xml:space="preserve"><value>protein</value></data>
+    <data name="MyCoachesSubtitle" xml:space="preserve"><value>Connect with a coach to receive personalised feedback on your workouts and health.</value></data>
+    <data name="PendingRequests" xml:space="preserve"><value>Pending Requests</value></data>
+    <data name="Pending" xml:space="preserve"><value>Pending</value></data>
+    <data name="Requested" xml:space="preserve"><value>Requested</value></data>
+    <data name="CancelRequest" xml:space="preserve"><value>Cancel Request</value></data>
+    <data name="ConfirmCancelRequest" xml:space="preserve"><value>Cancel this request?</value></data>
+    <data name="ConnectedCoaches" xml:space="preserve"><value>Connected Coaches</value></data>
+    <data name="Active" xml:space="preserve"><value>Active</value></data>
+    <data name="Inactive" xml:space="preserve"><value>Inactive</value></data>
+    <data name="ConnectedSince" xml:space="preserve"><value>Connected since</value></data>
+    <data name="Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+    <data name="ConfirmDisconnect" xml:space="preserve"><value>Disconnect from this coach?</value></data>
+    <data name="AvailableCoaches" xml:space="preserve"><value>Available Coaches</value></data>
+    <data name="NoCoachesAvailable" xml:space="preserve"><value>No coaches are available at the moment.</value></data>
+    <data name="Connected" xml:space="preserve"><value>Connected</value></data>
+    <data name="RequestPending" xml:space="preserve"><value>Request Pending</value></data>
+    <data name="SendRequest" xml:space="preserve"><value>Send Request</value></data>
+    <data name="WorkoutsSubtitle" xml:space="preserve"><value>Track your training plans and performance</value></data>
+    <data name="TrainingPlanTab" xml:space="preserve"><value>Training Plan</value></data>
+    <data name="WorkoutHistory" xml:space="preserve"><value>Workout History</value></data>
+    <data name="ExerciseLibrary" xml:space="preserve"><value>Exercise Library</value></data>
+    <data name="NoActiveTrainingPlan" xml:space="preserve"><value>No active training plan. Ask your coach to assign one, or create your own.</value></data>
+    <data name="AddWorkoutBtn" xml:space="preserve"><value>Add Workout</value></data>
+    <data name="NoWorkoutsInPlan" xml:space="preserve"><value>No workouts in this plan yet. Click "Add Workout" to get started.</value></data>
+    <data name="OngoingPlan" xml:space="preserve"><value>ongoing</value></data>
+    <data name="Search" xml:space="preserve"><value>Search</value></data>
+    <data name="From" xml:space="preserve"><value>From</value></data>
+    <data name="To" xml:space="preserve"><value>To</value></data>
+    <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+    <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+    <data name="WorkoutSearchPlaceholder" xml:space="preserve"><value>Workout name or notes...</value></data>
+    <data name="NoWorkoutHistory" xml:space="preserve"><value>No workout history found.</value></data>
+    <data name="ExerciseHeader" xml:space="preserve"><value>Exercise</value></data>
+    <data name="SetsHeader" xml:space="preserve"><value>Sets</value></data>
+    <data name="RepsHeader" xml:space="preserve"><value>Reps</value></data>
+    <data name="WeightHeader" xml:space="preserve"><value>Weight</value></data>
+    <data name="NoExercisesRecorded" xml:space="preserve"><value>No exercises recorded.</value></data>
+    <data name="AllTypes" xml:space="preserve"><value>All types</value></data>
+    <data name="SearchExercises" xml:space="preserve"><value>Search exercises...</value></data>
+    <data name="GeneralType" xml:space="preserve"><value>General</value></data>
+    <data name="ExerciseCount" xml:space="preserve"><value>exercise(s)</value></data>
+    <data name="EditTitle" xml:space="preserve"><value>Edit</value></data>
+    <data name="EditWorkoutTitle" xml:space="preserve"><value>Edit Workout</value></data>
+    <data name="RecentWorkoutsLabel" xml:space="preserve"><value>Recent Workouts</value></data>
+    <data name="PrefillFromSavedWorkout" xml:space="preserve"><value>Pre-fill from saved workout</value></data>
+    <data name="OptionalSelectPrefill" xml:space="preserve"><value>-- Optional: select to pre-fill exercises --</value></data>
+    <data name="OrAddManually" xml:space="preserve"><value>Or just add exercises manually below.</value></data>
+    <data name="WorkoutNameLabel" xml:space="preserve"><value>Workout Name</value></data>
+    <data name="WorkoutNamePlaceholder" xml:space="preserve"><value>e.g. Push Day, Leg Day...</value></data>
+    <data name="WorkoutNameHelp" xml:space="preserve"><value>Give your workout a name. If left blank, a default name will be used.</value></data>
+    <data name="ExercisesLabel" xml:space="preserve"><value>Exercises</value></data>
+    <data name="AddExerciseBtn" xml:space="preserve"><value>Add Exercise</value></data>
+    <data name="ClickAddExerciseHelp" xml:space="preserve"><value>Click "Add Exercise" to pick exercises from the library, or select a saved workout above to pre-fill.</value></data>
+    <data name="ClickAddExerciseShort" xml:space="preserve"><value>Click "Add Exercise" to pick exercises from the library.</value></data>
+    <data name="NotesLabel" xml:space="preserve"><value>Notes</value></data>
+    <data name="NotesPlaceholder" xml:space="preserve"><value>How did the workout feel?</value></data>
+    <data name="SaveWorkoutBtn" xml:space="preserve"><value>Save Workout</value></data>
+    <data name="WeightKgUnit" xml:space="preserve"><value>Weight (kg)</value></data>
+    <data name="DragToReorder" xml:space="preserve"><value>Drag to reorder</value></data>
+    <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+    <data name="AddBtn" xml:space="preserve"><value>Add</value></data>
+    <data name="NoExercisesFound" xml:space="preserve"><value>No exercises found.</value></data>
+    <data name="AddWorkoutToPlanTitle" xml:space="preserve"><value>Add Workout to Plan</value></data>
+    <data name="AddToPlan" xml:space="preserve"><value>Add to Plan</value></data>
+    <data name="NutritionSubtitle" xml:space="preserve"><value>Track your meals and daily nutrition</value></data>
+    <data name="TodayNutrition" xml:space="preserve"><value>Today's Nutrition</value></data>
+    <data name="Calories" xml:space="preserve"><value>Calories</value></data>
+    <data name="Protein" xml:space="preserve"><value>Protein</value></data>
+    <data name="Fat" xml:space="preserve"><value>Fat</value></data>
+    <data name="Carbs" xml:space="preserve"><value>Carbs</value></data>
+    <data name="TodayMeals" xml:space="preserve"><value>Today's Meals</value></data>
+    <data name="NoMealsLogged" xml:space="preserve"><value>No meals logged today.</value></data>
+    <data name="IngredientHeader" xml:space="preserve"><value>Ingredient</value></data>
+    <data name="AmountHeader" xml:space="preserve"><value>Amount</value></data>
+    <data name="KcalHeader" xml:space="preserve"><value>kcal</value></data>
+    <data name="ProteinHeader" xml:space="preserve"><value>Protein</value></data>
+    <data name="FatHeader" xml:space="preserve"><value>Fat</value></data>
+    <data name="CarbsHeader" xml:space="preserve"><value>Carbs</value></data>
+    <data name="NoIngredientsRecorded" xml:space="preserve"><value>No ingredients recorded.</value></data>
+    <data name="MealPlanTab" xml:space="preserve"><value>Meal Plan</value></data>
+    <data name="MealHistory" xml:space="preserve"><value>Meal History</value></data>
+    <data name="IngredientLibrary" xml:space="preserve"><value>Ingredient Library</value></data>
+    <data name="NoActiveMealPlan" xml:space="preserve"><value>No active meal plan assigned.</value></data>
+    <data name="DailyTargets" xml:space="preserve"><value>Daily Targets</value></data>
+    <data name="PlanDetails" xml:space="preserve"><value>Plan Details</value></data>
+    <data name="MealsInPlan" xml:space="preserve"><value>Meals in Plan</value></data>
+    <data name="NoMealsInPlan" xml:space="preserve"><value>No meals defined in this plan yet.</value></data>
+    <data name="NoIngredientsForMeal" xml:space="preserve"><value>No ingredients defined for this meal.</value></data>
+    <data name="MealSearchPlaceholder" xml:space="preserve"><value>Meal name...</value></data>
+    <data name="NoMealHistory" xml:space="preserve"><value>No meal history found.</value></data>
+    <data name="SearchIngredients" xml:space="preserve"><value>Search ingredients...</value></data>
+    <data name="EditMealTitle" xml:space="preserve"><value>Edit Meal</value></data>
+    <data name="RecentMealsLabel" xml:space="preserve"><value>Recent Meals</value></data>
+    <data name="FromSavedMeals" xml:space="preserve"><value>From Saved Meals</value></data>
+    <data name="CustomMeal" xml:space="preserve"><value>Custom Meal</value></data>
+    <data name="SelectMeal" xml:space="preserve"><value>Select Meal</value></data>
+    <data name="SelectOption" xml:space="preserve"><value>-- Select --</value></data>
+    <data name="NoSavedMealsYet" xml:space="preserve"><value>No saved meals yet. Use the "Custom Meal" tab to create one, or ask your coach to assign meals.</value></data>
+    <data name="MealNameLabel" xml:space="preserve"><value>Meal Name</value></data>
+    <data name="MealNamePlaceholder" xml:space="preserve"><value>e.g. Chicken and rice</value></data>
+    <data name="IngredientsLabel" xml:space="preserve"><value>Ingredients</value></data>
+    <data name="AddIngredientBtn" xml:space="preserve"><value>Add Ingredient</value></data>
+    <data name="ClickAddIngredient" xml:space="preserve"><value>Click "Add Ingredient" to build your custom meal.</value></data>
+    <data name="NoIngredientsFound" xml:space="preserve"><value>No ingredients found.</value></data>
+    <data name="SaveMealBtn" xml:space="preserve"><value>Save Meal</value></data>
+    <data name="HealthMetrics" xml:space="preserve"><value>Health Metrics</value></data>
+    <data name="HealthSubtitle" xml:space="preserve"><value>Track your body weight, sleep, and vital signs</value></data>
+    <data name="FromYesterday" xml:space="preserve"><value>from yesterday</value></data>
+    <data name="LastNightSleep" xml:space="preserve"><value>Last Night's Sleep</value></data>
+    <data name="HoursLabel" xml:space="preserve"><value>hours</value></data>
+    <data name="AvgLabel" xml:space="preserve"><value>Avg</value></data>
+    <data name="RestingHeartRate" xml:space="preserve"><value>Resting Heart Rate</value></data>
+    <data name="NormalRange" xml:space="preserve"><value>Normal range: 60-100 bpm</value></data>
+    <data name="WeightTrend" xml:space="preserve"><value>Weight Trend</value></data>
+    <data name="SleepTrend" xml:space="preserve"><value>Sleep Trend</value></data>
+    <data name="SearchNotes" xml:space="preserve"><value>Search notes</value></data>
+    <data name="SearchMoodNotes" xml:space="preserve"><value>Search mood/notes...</value></data>
+    <data name="HealthLogHistory" xml:space="preserve"><value>Health Log History</value></data>
+    <data name="NoHealthDataYet" xml:space="preserve"><value>No health data yet. Log your first entry!</value></data>
+    <data name="WeightKgHeader" xml:space="preserve"><value>Weight (kg)</value></data>
+    <data name="SleepHeader" xml:space="preserve"><value>Sleep (h)</value></data>
+    <data name="HeartRateHeader" xml:space="preserve"><value>Heart Rate</value></data>
+    <data name="MoodNotes" xml:space="preserve"><value>Mood/Notes</value></data>
+    <data name="LogHealthDataTitle" xml:space="preserve"><value>Log Health Data</value></data>
+    <data name="BodyWeightKg" xml:space="preserve"><value>Body Weight (kg)</value></data>
+    <data name="HoursOfSleep" xml:space="preserve"><value>Hours of Sleep</value></data>
+    <data name="RestingHeartRateBpm" xml:space="preserve"><value>Resting Heart Rate (bpm)</value></data>
+    <data name="MoodNotesLabel" xml:space="preserve"><value>Mood / Notes</value></data>
+    <data name="MoodPlaceholder" xml:space="preserve"><value>Great, Tired, Sore...</value></data>
+    <data name="GoalsSubtitle" xml:space="preserve"><value>Set and track your fitness goals</value></data>
+    <data name="ActiveGoalsStat" xml:space="preserve"><value>Active Goals</value></data>
+    <data name="CompletedGoalsStat" xml:space="preserve"><value>Completed Goals</value></data>
+    <data name="AverageProgress" xml:space="preserve"><value>Average Progress</value></data>
+    <data name="SearchGoals" xml:space="preserve"><value>Search goals...</value></data>
+    <data name="ActiveGoalsHeader" xml:space="preserve"><value>Active Goals</value></data>
+    <data name="NoActiveGoals" xml:space="preserve"><value>No active goals. Create your first goal!</value></data>
+    <data name="DaysLeft" xml:space="preserve"><value>days left</value></data>
+    <data name="Progress" xml:space="preserve"><value>Progress</value></data>
+    <data name="CompleteSuffix" xml:space="preserve"><value>complete</value></data>
+    <data name="UpdateBtn" xml:space="preserve"><value>Update</value></data>
+    <data name="CompletedGoalsHeader" xml:space="preserve"><value>Completed Goals</value></data>
+    <data name="CreateGoalTitle" xml:space="preserve"><value>Create Goal</value></data>
+    <data name="GoalNameLabel" xml:space="preserve"><value>Goal Name</value></data>
+    <data name="GoalNamePlaceholder" xml:space="preserve"><value>e.g. Reach 85kg Body Weight</value></data>
+    <data name="OptionalDescriptionPlaceholder" xml:space="preserve"><value>Optional description</value></data>
+    <data name="GoalType" xml:space="preserve"><value>Goal Type</value></data>
+    <data name="SelectTypeOption" xml:space="preserve"><value>-- Select type --</value></data>
+    <data name="GoalTypeWeight" xml:space="preserve"><value>Weight</value></data>
+    <data name="GoalTypePerformance" xml:space="preserve"><value>Performance</value></data>
+    <data name="GoalTypeNutrition" xml:space="preserve"><value>Nutrition</value></data>
+    <data name="GoalTypeOther" xml:space="preserve"><value>Other</value></data>
+    <data name="CurrentValue" xml:space="preserve"><value>Current Value</value></data>
+    <data name="TargetValue" xml:space="preserve"><value>Target Value</value></data>
+    <data name="StartDate" xml:space="preserve"><value>Start Date</value></data>
+    <data name="DeadlineLabel" xml:space="preserve"><value>Deadline</value></data>
+    <data name="CreateGoalBtnSave" xml:space="preserve"><value>Create Goal</value></data>
+    <data name="CoachViewSubtitle" xml:space="preserve"><value>View and manage your trainees</value></data>
+    <data name="MyTrainees" xml:space="preserve"><value>My Trainees</value></data>
+    <data name="NoActiveTraineesYet" xml:space="preserve"><value>No active trainees yet</value></data>
+    <data name="NoActiveTraineesHelp" xml:space="preserve"><value>Trainees can send you a connection request from the My Coaches page.</value></data>
+    <data name="ViewDetails" xml:space="preserve"><value>View Details</value></data>
+    <data name="AcceptBtn" xml:space="preserve"><value>Accept</value></data>
+    <data name="DeclineBtn" xml:space="preserve"><value>Decline</value></data>
+    <data name="ProcessingBtn" xml:space="preserve"><value>Processing...</value></data>
+    <data name="ConfirmDecline" xml:space="preserve"><value>Decline this request?</value></data>
+    <data name="ErrorPrefix" xml:space="preserve"><value>Error</value></data>
+    <data name="CouldNotProcess" xml:space="preserve"><value>Could not process request.</value></data>
+    <data name="NetworkError" xml:space="preserve"><value>Network error</value></data>
+    <data name="TraineeDetailTitle" xml:space="preserve"><value>Trainee Detail</value></data>
+    <data name="BackToTrainees" xml:space="preserve"><value>Back to Trainees</value></data>
+    <data name="WorkoutPlanBtn" xml:space="preserve"><value>Workout Plan</value></data>
+    <data name="MealPlanBtn" xml:space="preserve"><value>Meal Plan</value></data>
+    <data name="WorkoutPlansHeader" xml:space="preserve"><value>Workout Plans</value></data>
+    <data name="MealPlansHeader" xml:space="preserve"><value>Meal Plans</value></data>
+    <data name="NewBtn" xml:space="preserve"><value>+ New</value></data>
+    <data name="NoWorkoutPlansAssigned" xml:space="preserve"><value>No workout plans assigned.</value></data>
+    <data name="NoMealPlansAssigned" xml:space="preserve"><value>No meal plans assigned.</value></data>
+    <data name="RecentWorkoutsHeader" xml:space="preserve"><value>Recent Workouts</value></data>
+    <data name="RecentHealthData" xml:space="preserve"><value>Recent Health Data</value></data>
+    <data name="NoWorkoutLogsYet" xml:space="preserve"><value>No workout logs yet.</value></data>
+    <data name="LeaveFeedback" xml:space="preserve"><value>Leave feedback...</value></data>
+    <data name="SendBtn" xml:space="preserve"><value>Send</value></data>
+    <data name="DateHeader" xml:space="preserve"><value>Date</value></data>
+    <data name="WeightHeader2" xml:space="preserve"><value>Weight</value></data>
+    <data name="SleepHeader2" xml:space="preserve"><value>Sleep</value></data>
+    <data name="HrHeader" xml:space="preserve"><value>HR</value></data>
+    <data name="NoHealthData" xml:space="preserve"><value>No health data.</value></data>
+    <data name="GoalsHeader" xml:space="preserve"><value>Goals</value></data>
+    <data name="NoActiveGoalsShort" xml:space="preserve"><value>No active goals.</value></data>
+    <data name="ConfirmDeleteWp" xml:space="preserve"><value>Delete this workout plan?</value></data>
+    <data name="ConfirmDeleteMp" xml:space="preserve"><value>Delete this meal plan?</value></data>
+    <data name="EditPrefix" xml:space="preserve"><value>Edit</value></data>
+    <data name="EditWorkoutPlanTitle" xml:space="preserve"><value>Edit Workout Plan</value></data>
+    <data name="CreateWorkoutPlanTitle" xml:space="preserve"><value>Create Workout Plan</value></data>
+    <data name="BackToLabel" xml:space="preserve"><value>Back to</value></data>
+    <data name="ForLabel" xml:space="preserve"><value>For</value></data>
+    <data name="PlanDetailsHeader" xml:space="preserve"><value>Plan Details</value></data>
+    <data name="PlanName" xml:space="preserve"><value>Plan Name</value></data>
+    <data name="StrengthBuildingPlaceholder" xml:space="preserve"><value>e.g. Strength Building - Week 1-4</value></data>
+    <data name="OptionalDescription" xml:space="preserve"><value>Description (optional)</value></data>
+    <data name="BriefOverviewPlaceholder" xml:space="preserve"><value>Brief overview of the plan</value></data>
+    <data name="EndDateOptional" xml:space="preserve"><value>End Date (optional)</value></data>
+    <data name="WorkoutsHeader" xml:space="preserve"><value>Workouts</value></data>
+    <data name="ClickAddWorkout" xml:space="preserve"><value>Click "Add Workout" to start building the plan.</value></data>
+    <data name="WorkoutNamePlanPlaceholder" xml:space="preserve"><value>Workout name (e.g. Push Day)</value></data>
+    <data name="DescOptionalPlaceholder" xml:space="preserve"><value>Description (optional)</value></data>
+    <data name="ClickAddExerciseHint" xml:space="preserve"><value>Click "Add Exercise" to add exercises to this workout</value></data>
+    <data name="CreatePlanBtn" xml:space="preserve"><value>Create Plan</value></data>
+    <data name="EditMealPlanTitle" xml:space="preserve"><value>Edit Meal Plan</value></data>
+    <data name="CreateMealPlanTitle" xml:space="preserve"><value>Create Meal Plan</value></data>
+    <data name="BulkingPlaceholder" xml:space="preserve"><value>e.g. Summer Bulking Diet</value></data>
+    <data name="BriefOverviewShort" xml:space="preserve"><value>Brief overview</value></data>
+    <data name="DailyKcalTargetLabel" xml:space="preserve"><value>Daily kcal Target</value></data>
+    <data name="DailyKcalPlaceholder" xml:space="preserve"><value>e.g. 2500</value></data>
+    <data name="DailyProteinTargetLabel" xml:space="preserve"><value>Daily Protein Target (g)</value></data>
+    <data name="DailyProteinPlaceholder" xml:space="preserve"><value>e.g. 150</value></data>
+    <data name="NutritionNotesOptional" xml:space="preserve"><value>Nutrition Notes (optional)</value></data>
+    <data name="NutritionNotesPlaceholder" xml:space="preserve"><value>Additional guidance for the trainee...</value></data>
+    <data name="MealsHeader" xml:space="preserve"><value>Meals</value></data>
+    <data name="AddMealBtn" xml:space="preserve"><value>Add Meal</value></data>
+    <data name="ClickAddMeal" xml:space="preserve"><value>Click "Add Meal" to start building the meal plan.</value></data>
+    <data name="MealNamePlanPlaceholder" xml:space="preserve"><value>Meal name (e.g. Breakfast)</value></data>
+    <data name="ClickAddIngredientHint" xml:space="preserve"><value>Click "Add Ingredient" to add ingredients to this meal</value></data>
+    <data name="CreateMealPlanBtn" xml:space="preserve"><value>Create Meal Plan</value></data>
+    <data name="WorkoutPlanTitleCoach" xml:space="preserve"><value>Workout Plan</value></data>
+    <data name="MealPlanTitleCoach" xml:space="preserve"><value>Meal Plan</value></data>
+    <data name="KcalPerDay" xml:space="preserve"><value>kcal/day</value></data>
+    <data name="ProteinPerDayG" xml:space="preserve"><value>g protein/day</value></data>
+    <data name="NutritionNotesHeader" xml:space="preserve"><value>Nutrition Notes</value></data>
+    <data name="NoIngredients" xml:space="preserve"><value>No ingredients.</value></data>
+    <data name="NoMealsInPlanCoach" xml:space="preserve"><value>No meals in this plan.</value></data>
+    <data name="NoWorkoutsInPlanCoach" xml:space="preserve"><value>No workouts in this plan.</value></data>
+    <data name="ManageExercises" xml:space="preserve"><value>Manage Exercises</value></data>
+    <data name="ManageIngredients" xml:space="preserve"><value>Manage Ingredients</value></data>
+    <data name="ManageExerciseLibrary" xml:space="preserve"><value>Manage the exercise library</value></data>
+    <data name="ManageIngredientLibrary" xml:space="preserve"><value>Manage the ingredient library</value></data>
+    <data name="AddExerciseTitle" xml:space="preserve"><value>Add Exercise</value></data>
+    <data name="AddIngredientTitle" xml:space="preserve"><value>Add Ingredient</value></data>
+    <data name="NameEnglish" xml:space="preserve"><value>Name (English)</value></data>
+    <data name="NameEstonian" xml:space="preserve"><value>Name (Estonian)</value></data>
+    <data name="TypeOrMuscle" xml:space="preserve"><value>Type / Muscle Group</value></data>
+    <data name="MuscleGroupPlaceholder" xml:space="preserve"><value>e.g. Chest, Legs, Arms</value></data>
+    <data name="ConfirmDelete" xml:space="preserve"><value>Delete?</value></data>
+    <data name="ChickenBreastPlaceholder" xml:space="preserve"><value>e.g. Chicken Breast</value></data>
+    <data name="ChickenEstPlaceholder" xml:space="preserve"><value>e.g. Kanafilee</value></data>
+    <data name="KcalPer100g" xml:space="preserve"><value>kcal / 100g</value></data>
+    <data name="ProteinPer100g" xml:space="preserve"><value>Protein / 100g (g)</value></data>
+    <data name="FatPer100g" xml:space="preserve"><value>Fat / 100g (g)</value></data>
+    <data name="CarbsPer100g" xml:space="preserve"><value>Carbs / 100g (g)</value></data>
+    <data name="NameEnHeader" xml:space="preserve"><value>Name (EN)</value></data>
+    <data name="AssignCoachTrainee" xml:space="preserve"><value>Assign a Coach to a Trainee</value></data>
+    <data name="SelectCoach" xml:space="preserve"><value>-- Select coach --</value></data>
+    <data name="SelectTrainee" xml:space="preserve"><value>-- Select trainee --</value></data>
+    <data name="Coach" xml:space="preserve"><value>Coach</value></data>
+    <data name="Trainee" xml:space="preserve"><value>Trainee</value></data>
+    <data name="Assign" xml:space="preserve"><value>Assign</value></data>
+    <data name="ActiveRelations" xml:space="preserve"><value>Active Relations</value></data>
+    <data name="NoActiveRelations" xml:space="preserve"><value>No active relations.</value></data>
+    <data name="EndedRelations" xml:space="preserve"><value>Ended Relations</value></data>
+    <data name="Started" xml:space="preserve"><value>Started</value></data>
+    <data name="Ended" xml:space="preserve"><value>Ended</value></data>
+    <data name="Since" xml:space="preserve"><value>Since</value></data>
+    <data name="ConfirmEndRelation" xml:space="preserve"><value>End this relation?</value></data>
+    <data name="EndBtn" xml:space="preserve"><value>End</value></data>
+    <data name="BackToAdmin" xml:space="preserve"><value>Back to Admin</value></data>
+    <data name="ManageAppData" xml:space="preserve"><value>Manage application data</value></data>
+    <data name="KcalPer100gHeader" xml:space="preserve"><value>kcal/100g</value></data>
+    <data name="ErrorTitle" xml:space="preserve"><value>Error.</value></data>
+    <data name="ErrorOccurred" xml:space="preserve"><value>An error occurred while processing your request.</value></data>
+    <data name="RequestIdLabel" xml:space="preserve"><value>Request ID:</value></data>
+    <data name="DevModeHeader" xml:space="preserve"><value>Development Mode</value></data>
+    <data name="DevModeP1" xml:space="preserve"><value>Swapping to Development environment will display more detailed information about the error that occurred.</value></data>
+    <data name="DevModeP2" xml:space="preserve"><value>The Development environment shouldn't be enabled for deployed applications. It can result in displaying sensitive information from exceptions to end users. For local debugging, enable the Development environment by setting the ASPNETCORE_ENVIRONMENT environment variable to Development and restarting the app.</value></data>
+    <data name="PrivacyPolicy" xml:space="preserve"><value>Privacy Policy</value></data>
+    <data name="PrivacyDetail" xml:space="preserve"><value>Use this page to detail your site's privacy policy.</value></data>
+    <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+</root>

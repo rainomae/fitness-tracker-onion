@@ -1,0 +1,47 @@
+@page
+@model WebApp.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Register;
+}
+
+<h2>@App.Resources.Views.Home.CreateAnAccount</h2>
+<p class="ft-auth-subtitle">@App.Resources.Views.Home.StartTrackingJourney</p>
+
+<form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+    <div class="row g-2 mb-3">
+        <div class="col-6">
+            <label for="Input_FirstName" class="form-label">@App.Resources.Views.Home.FirstName</label>
+            <input asp-for="Input.FirstName" class="form-control" placeholder="@App.Resources.Views.Home.FirstName" autocomplete="given-name" />
+            <span asp-validation-for="Input.FirstName" class="text-danger small"></span>
+        </div>
+        <div class="col-6">
+            <label for="Input_LastName" class="form-label">@App.Resources.Views.Home.LastName</label>
+            <input asp-for="Input.LastName" class="form-control" placeholder="@App.Resources.Views.Home.LastName" autocomplete="family-name" />
+            <span asp-validation-for="Input.LastName" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label for="Input_Email" class="form-label">@App.Resources.Views.Home.Email</label>
+        <input asp-for="Input.Email" class="form-control" placeholder="name@example.com" autocomplete="username" />
+        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label for="Input_Password" class="form-label">@App.Resources.Views.Home.Password</label>
+        <input asp-for="Input.Password" class="form-control" placeholder="@App.Resources.Views.Home.Password" autocomplete="new-password" />
+        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label for="Input_ConfirmPassword" class="form-label">@App.Resources.Views.Home.ConfirmPassword</label>
+        <input asp-for="Input.ConfirmPassword" class="form-control" placeholder="@App.Resources.Views.Home.ConfirmPassword" autocomplete="new-password" />
+        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+    </div>
+    <button type="submit" class="btn btn-dark w-100">@App.Resources.Views.Home.CreateAccount</button>
+</form>
+<div class="mt-3 text-center">
+    <p style="font-size:.8125rem;color:var(--gray-500)">@App.Resources.Views.Home.AlreadyHaveAccount <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">@App.Resources.Views.Home.SignIn</a></p>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

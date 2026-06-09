@@ -1,0 +1,18 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.ErrorPrefix;
+}
+
+<h1 class="text-danger">@App.Resources.Views.Home.ErrorTitle</h1>
+<h2 class="text-danger">@App.Resources.Views.Home.ErrorOccurred</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>@App.Resources.Views.Home.RequestIdLabel</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>@App.Resources.Views.Home.DevModeHeader</h3>
+<p>@App.Resources.Views.Home.DevModeP1</p>
+<p>@App.Resources.Views.Home.DevModeP2</p>

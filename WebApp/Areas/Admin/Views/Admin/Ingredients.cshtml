@@ -1,0 +1,71 @@
+@model List<App.DTO.v1.IngredientDto>
+@{
+    ViewData["Title"] = App.Resources.Views.Home.ManageIngredients;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Ingredients</h2>
+        <p>@App.Resources.Views.Home.ManageIngredientLibrary</p>
+    </div>
+    <a asp-area="Admin" asp-action="CreateIngredient" class="btn btn-dark btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.AddIngredientTitle
+    </a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <input type="text" id="ingredientSearch" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchIngredients" />
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover" id="ingredientTable">
+            <thead>
+                <tr>
+                    <th>@App.Resources.Views.Home.Name</th>
+                    <th>@App.Resources.Views.Home.KcalPer100gHeader</th>
+                    <th>@App.Resources.Views.Home.ProteinHeader</th>
+                    <th>@App.Resources.Views.Home.FatHeader</th>
+                    <th>@App.Resources.Views.Home.CarbsHeader</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ing in Model)
+                {
+                    <tr data-name="@ing.IngredientName.ToLower()">
+                        <td class="fw-medium">@ing.IngredientName</td>
+                        <td>@ing.Kcal_100g</td>
+                        <td>@ing.Protein_100g g</td>
+                        <td>@ing.Fat_100g g</td>
+                        <td>@ing.Carbs_100g g</td>
+                        <td>
+                            <form asp-area="Admin" asp-action="DeleteIngredient" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@ing.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('@App.Resources.Views.Home.ConfirmDelete')">@App.Resources.Views.Home.Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function() {
+    const search = document.getElementById('ingredientSearch');
+    search.addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('#ingredientTable tbody tr').forEach(row => {
+            row.style.display = !q || row.getAttribute('data-name').includes(q) ? '' : 'none';
+        });
+    });
+})();
+</script>
+}

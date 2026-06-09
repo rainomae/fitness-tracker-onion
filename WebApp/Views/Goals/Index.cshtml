@@ -1,0 +1,149 @@
+@model WebApp.ViewModels.GoalsIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Goals;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Goals</h2>
+        <p>@App.Resources.Views.Home.GoalsSubtitle</p>
+    </div>
+    <a asp-action="Create" class="btn btn-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.CreateGoalTitle
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-value">@Model.ActiveCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.ActiveGoalsStat</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-value" style="color:var(--accent)">@Model.CompletedCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.CompletedGoalsStat</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-value">@Model.AverageProgress%</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.AverageProgress</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <input type="text" id="goalSearch" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchGoals" />
+    </div>
+</div>
+
+<h5 class="mb-3">@App.Resources.Views.Home.ActiveGoalsHeader</h5>
+@if (!Model.ActiveGoals.Any())
+{
+    <div class="alert alert-info">@App.Resources.Views.Home.NoActiveGoals</div>
+}
+@foreach (var goal in Model.ActiveGoals)
+{
+    var pct = goal.GoalTargetAmount > 0
+        ? (int)Math.Min(100, goal.GoalCurrentAmount / goal.GoalTargetAmount * 100)
+        : 0;
+    var daysLeft = (int)(goal.Deadline - DateTime.UtcNow).TotalDays;
+    var currentInv = goal.GoalCurrentAmount.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    var targetInv = goal.GoalTargetAmount.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    <div class="card mb-3 goal-card" data-name="@goal.GoalName.ToString().ToLower()">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                    <h6 class="fw-bold mb-0">@goal.GoalName.ToString()</h6>
+                    @if (goal.GoalDesc != null)
+                    {
+                        <small class="text-muted">@goal.GoalDesc.ToString()</small>
+                    }
+                </div>
+                <span class="badge" style="background:var(--primary-light);color:var(--primary)">@daysLeft @App.Resources.Views.Home.DaysLeft</span>
+            </div>
+
+            <div class="d-flex justify-content-between mt-3 mb-1">
+                <small class="text-muted">@App.Resources.Views.Home.Progress</small>
+                <small class="fw-bold">@goal.GoalCurrentAmount / @goal.GoalTargetAmount</small>
+            </div>
+            <div class="progress" style="height:8px">
+                <div class="progress-bar" style="width:@pct%"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-1">
+                <small class="text-muted">@pct% @App.Resources.Views.Home.CompleteSuffix</small>
+                <small class="text-muted">@goal.Deadline.ToString("d/M/yyyy")</small>
+            </div>
+
+            <div class="d-flex gap-2 mt-3 pt-2 align-items-center" style="border-top:1px solid var(--gray-100)">
+                <form asp-action="UpdateProgress" method="post" class="d-flex gap-2 flex-grow-1 align-items-center">
+                    <input type="hidden" name="id" value="@goal.Id" />
+                    <div class="ft-range-group">
+                        <input type="range" class="ft-goal-slider" min="0" max="@targetInv"
+                               step="0.1" value="@currentInv" />
+                        <span class="ft-range-value">@goal.GoalCurrentAmount</span>
+                    </div>
+                    <input type="hidden" name="currentAmount" value="@currentInv" />
+                    <button type="submit" class="btn btn-sm btn-primary">@App.Resources.Views.Home.UpdateBtn</button>
+                </form>
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" name="id" value="@goal.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">@App.Resources.Views.Home.Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.CompletedGoals.Any())
+{
+    <h5 class="mt-4 mb-3">@App.Resources.Views.Home.CompletedGoalsHeader</h5>
+    @foreach (var goal in Model.CompletedGoals)
+    {
+        <div class="card mb-2 goal-card" style="border-left:3px solid var(--accent)" data-name="@goal.GoalName.ToString().ToLower()">
+            <div class="card-body py-3">
+                <div class="d-flex justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                        <span class="fw-medium">@goal.GoalName.ToString()</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <small class="text-muted">@goal.GoalCurrentAmount / @goal.GoalTargetAmount</small>
+                        <a asp-action="Details" asp-route-id="@goal.Id" class="btn btn-sm btn-outline-secondary">@App.Resources.Views.Home.ViewDetails</a>
+                        <form asp-action="Delete" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@goal.Id" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('@App.Resources.Views.Home.ConfirmDelete')">@App.Resources.Views.Home.Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+@section Scripts {
+<script>
+(function() {
+    const searchInput = document.getElementById('goalSearch');
+    if (!searchInput) return;
+    searchInput.addEventListener('input', function() {
+        const q = this.value.toLowerCase();
+        document.querySelectorAll('.goal-card').forEach(card => {
+            card.style.display = !q || card.getAttribute('data-name').includes(q) ? '' : 'none';
+        });
+    });
+})();
+</script>
+}

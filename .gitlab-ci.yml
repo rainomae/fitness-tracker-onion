@@ -1,0 +1,31 @@
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  only:
+    - main
+    - merge_requests
+  tags:
+    - shared
+  variables:
+    GIT_CLEAN_FLAGS: -ffd
+  script:
+    - echo "=== running tests ==="
+    - docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$(pwd):/src" -w /src mcr.microsoft.com/dotnet/sdk:10.0 dotnet test FitnessTracker.slnx -p:BaseIntermediateOutputPath=/tmp/obj/ -p:BaseOutputPath=/tmp/bin/ --logger "console;verbosity=normal"
+    - echo "=== tests done ==="
+
+deploy:
+  stage: deploy
+  only:
+    - main
+  tags:
+    - shared
+  variables:
+    VITE_API_URL: "http://localhost:8083"
+  script:
+    - echo "=== deploy start ==="
+    - docker compose -p fitness-tracker-onion up --build --remove-orphans --detach
+    - echo "=== deploy done ==="
+    - docker ps --filter name=aspnet-cweb-onion --filter name=fittracker-client-onion

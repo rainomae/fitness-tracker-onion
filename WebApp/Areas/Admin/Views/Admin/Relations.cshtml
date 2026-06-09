@@ -1,0 +1,118 @@
+@model RelationsViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.CoachTraineeRelations;
+    var active = Model.Active.ToList();
+    var ended = Model.Ended.ToList();
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.CoachTraineeRelations</h2>
+        <p>@App.Resources.Views.Home.AssignCoachTrainee</p>
+    </div>
+    <a asp-area="Admin" asp-action="Index" class="btn btn-sm btn-outline-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        @App.Resources.Views.Home.BackToAdmin
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">@App.Resources.Views.Home.AssignCoachTrainee</div>
+    <div class="card-body">
+        <form asp-area="Admin" asp-action="AssignRelation" method="post" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label">@App.Resources.Views.Home.Coach</label>
+                <select name="coachId" class="form-select" required>
+                    <option value="">@App.Resources.Views.Home.SelectCoach</option>
+                    @foreach (var c in Model.Coaches)
+                    {
+                        <option value="@c.Id">@c.FirstName @c.LastName (@c.Email)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">@App.Resources.Views.Home.Trainee</label>
+                <select name="traineeId" class="form-select" required>
+                    <option value="">@App.Resources.Views.Home.SelectTrainee</option>
+                    @foreach (var t in Model.Trainees)
+                    {
+                        <option value="@t.Id">@t.FirstName @t.LastName (@t.Email)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-dark w-100">@App.Resources.Views.Home.Assign</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h5 class="mb-3">@App.Resources.Views.Home.ActiveRelations <span class="badge" style="background:var(--primary-light);color:var(--primary)">@active.Count</span></h5>
+@if (!active.Any())
+{
+    <div class="alert alert-info mb-4">@App.Resources.Views.Home.NoActiveRelations</div>
+}
+else
+{
+    <div class="card mb-4">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>@App.Resources.Views.Home.Coach</th>
+                        <th>@App.Resources.Views.Home.Trainee</th>
+                        <th>@App.Resources.Views.Home.Since</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rel in active)
+                    {
+                        <tr>
+                            <td class="fw-medium">@rel.CoachName</td>
+                            <td class="fw-medium">@rel.TraineeName</td>
+                            <td class="text-muted">@rel.StartTime.ToString("d/M/yyyy")</td>
+                            <td>
+                                <form asp-area="Admin" asp-action="EndRelation" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@rel.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('@App.Resources.Views.Home.ConfirmEndRelation')">@App.Resources.Views.Home.EndBtn</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@if (ended.Any())
+{
+    <h5 class="mb-3 text-muted">@App.Resources.Views.Home.EndedRelations <span class="badge" style="background:var(--gray-100);color:var(--gray-500)">@ended.Count</span></h5>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover table-sm mb-0" style="opacity:.7">
+                <thead>
+                    <tr>
+                        <th>@App.Resources.Views.Home.Coach</th>
+                        <th>@App.Resources.Views.Home.Trainee</th>
+                        <th>@App.Resources.Views.Home.Started</th>
+                        <th>@App.Resources.Views.Home.Ended</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rel in ended)
+                    {
+                        <tr>
+                            <td>@rel.CoachName</td>
+                            <td>@rel.TraineeName</td>
+                            <td>@rel.StartTime.ToString("d/M/yyyy")</td>
+                            <td>@rel.EndTime?.ToString("d/M/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

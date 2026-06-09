@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    container_name: aspnet-cweb-onion
+    restart: unless-stopped
+    ports:
+      - "8083:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=host.docker.internal;Port=5432;Database=fitness_tracker_onion;Username=postgres;Password=postgres"
+      ASPNETCORE_URLS: "http://+:8080"
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8083}
+    container_name: fittracker-client-onion
+    restart: unless-stopped
+    ports:
+      - "8084:80"
+    depends_on:
+      - web

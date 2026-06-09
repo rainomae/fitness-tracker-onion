@@ -1,0 +1,21 @@
+@using Microsoft.Extensions.Options
+@inject IOptions<RequestLocalizationOptions> LocalizationOptions
+
+<div class="dropdown">
+    <a class="ft-lang-btn dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        @System.Threading.Thread.CurrentThread.CurrentUICulture.Name.ToUpper()
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end">
+        @foreach (var culture in LocalizationOptions.Value.SupportedUICultures!)
+        {
+            <li>
+                <a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="SetLanguage"
+                   asp-route-culture="@culture.Name"
+                   asp-route-returnUrl="@Context.Request.Path@Context.Request.QueryString">
+                    @culture.NativeName
+                </a>
+            </li>
+        }
+    </ul>
+</div>

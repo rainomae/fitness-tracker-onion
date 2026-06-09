@@ -1,0 +1,46 @@
+@model IngredientFormViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.AddIngredientTitle;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header">@App.Resources.Views.Home.AddIngredientTitle</div>
+            <div class="card-body">
+                <form asp-area="Admin" asp-action="CreateIngredient" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.NameEnglish</label>
+                        <input asp-for="NameEn" class="form-control" required placeholder="@App.Resources.Views.Home.ChickenBreastPlaceholder" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">@App.Resources.Views.Home.NameEstonian</label>
+                        <input asp-for="NameEt" class="form-control" placeholder="@App.Resources.Views.Home.ChickenEstPlaceholder" />
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">@App.Resources.Views.Home.KcalPer100g</label>
+                            <input asp-for="Kcal" type="number" step="0.1" class="form-control" />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">@App.Resources.Views.Home.ProteinPer100g</label>
+                            <input asp-for="Protein" type="number" step="0.1" class="form-control" />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">@App.Resources.Views.Home.FatPer100g</label>
+                            <input asp-for="Fat" type="number" step="0.1" class="form-control" />
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">@App.Resources.Views.Home.CarbsPer100g</label>
+                            <input asp-for="Carbs" type="number" step="0.1" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-area="Admin" asp-action="Ingredients" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+                        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

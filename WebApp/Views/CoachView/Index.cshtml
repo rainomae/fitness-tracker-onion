@@ -1,0 +1,179 @@
+@using App.DTO.v1
+@model List<CoachTraineeRelationDto>
+@{
+    ViewData["Title"] = App.Resources.Views.Home.CoachView;
+    var pendingRequests = ViewBag.PendingRequests as List<CoachTraineeRelationDto> ?? new();
+    var acceptedRelations = ViewBag.AcceptedRelations as List<CoachTraineeRelationDto> ?? new();
+    var pastTrainees = ViewBag.PastTrainees as List<CoachTraineeRelationDto> ?? new();
+
+    string Initials(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return "";
+        var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var first = parts.Length > 0 && parts[0].Length > 0 ? parts[0][0].ToString() : "";
+        var last = parts.Length > 1 && parts[1].Length > 0 ? parts[1][0].ToString() : "";
+        return $"{first}{last}";
+    }
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.CoachView</h2>
+        <p>@App.Resources.Views.Home.CoachViewSubtitle</p>
+    </div>
+    <a asp-action="CreateExercise" class="btn btn-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.AddExerciseTitle
+    </a>
+</div>
+
+@if (pendingRequests.Any())
+{
+    <h5 class="mb-3">
+        @App.Resources.Views.Home.PendingRequests
+        <span class="badge bg-warning text-dark ms-1">@pendingRequests.Count</span>
+    </h5>
+    <div class="row g-3 mb-4">
+        @foreach (var rel in pendingRequests)
+        {
+            <div class="col-md-4" id="pending-card-@rel.Id">
+                <div class="card" style="border-left:3px solid var(--warning, #f59e0b)">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="ft-user-avatar" style="width:36px;height:36px;font-size:.75rem">@Initials(rel.TraineeName)</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">@rel.TraineeName</h6>
+                                <small class="text-muted">@rel.TraineeEmail</small>
+                            </div>
+                        </div>
+                        <small class="text-muted d-block mb-3">@App.Resources.Views.Home.Requested: @rel.StartTime.ToString("d/M/yyyy")</small>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-dark flex-grow-1 accept-btn"
+                                    data-relation-id="@rel.Id">@App.Resources.Views.Home.AcceptBtn</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger flex-grow-1 decline-btn"
+                                    data-relation-id="@rel.Id">@App.Resources.Views.Home.DeclineBtn</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<h5 class="mb-3">@App.Resources.Views.Home.MyTrainees</h5>
+
+@if (!acceptedRelations.Any())
+{
+    <div class="card">
+        <div class="card-body">
+            <div class="text-center py-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-300)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <h6 class="mt-3">@App.Resources.Views.Home.NoActiveTraineesYet</h6>
+                <p class="text-muted">@App.Resources.Views.Home.NoActiveTraineesHelp</p>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var rel in acceptedRelations)
+        {
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="ft-user-avatar" style="width:36px;height:36px;font-size:.75rem">@Initials(rel.TraineeName)</div>
+                            <div>
+                                <h6 class="fw-bold mb-0">@rel.TraineeName</h6>
+                                <small class="text-muted">@rel.TraineeEmail</small>
+                            </div>
+                        </div>
+                        <small class="text-muted d-block mb-3">@App.Resources.Views.Home.Since: @rel.StartTime.ToString("d/M/yyyy")</small>
+                        <a asp-action="TraineeDetail" asp-route-traineeId="@rel.TraineeId"
+                           class="btn btn-sm btn-dark w-100">@App.Resources.Views.Home.ViewDetails</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@if (pastTrainees.Any())
+{
+    <h5 class="mb-3 mt-4 text-muted">@App.Resources.Views.Home.EndedRelations</h5>
+    <div class="card mb-4" style="opacity:.8">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>@App.Resources.Views.Home.Trainee</th>
+                        <th>@App.Resources.Views.Home.Email</th>
+                        <th>@App.Resources.Views.Home.Started</th>
+                        <th>@App.Resources.Views.Home.Ended</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var rel in pastTrainees)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="ft-user-avatar" style="width:28px;height:28px;font-size:.65rem;background:var(--gray-200);color:var(--gray-600)">@Initials(rel.TraineeName)</div>
+                                    <span class="fw-medium">@rel.TraineeName</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">@rel.TraineeEmail</td>
+                            <td class="text-muted">@rel.StartTime.ToString("d/M/yyyy")</td>
+                            <td class="text-muted">@(rel.EndTime?.ToString("d/M/yyyy") ?? "—")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script>
+(function() {
+    async function postAction(url, relationId, btn) {
+        var originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '@App.Resources.Views.Home.ProcessingBtn';
+
+        try {
+            var res = await fetch(url + '?relationId=' + encodeURIComponent(relationId), {
+                method: 'POST',
+                credentials: 'same-origin'
+            });
+
+            if (res.ok) {
+                window.location.reload();
+            } else {
+                alert('@App.Resources.Views.Home.ErrorPrefix ' + res.status + ': @App.Resources.Views.Home.CouldNotProcess');
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }
+        } catch (err) {
+            alert('@App.Resources.Views.Home.NetworkError: ' + err.message);
+            btn.disabled = false;
+            btn.textContent = originalText;
+        }
+    }
+
+    document.querySelectorAll('.accept-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            postAction('@Url.Action("AcceptRequest", "CoachView")', btn.dataset.relationId, btn);
+        });
+    });
+
+    document.querySelectorAll('.decline-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            if (!confirm('@App.Resources.Views.Home.ConfirmDecline')) return;
+            postAction('@Url.Action("DeclineRequest", "CoachView")', btn.dataset.relationId, btn);
+        });
+    });
+})();
+</script>
+}

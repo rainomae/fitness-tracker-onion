@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Dashboard" xml:space="preserve"><value>Armatuurlaud</value></data>
+    <data name="Workouts" xml:space="preserve"><value>Treeningud</value></data>
+    <data name="Nutrition" xml:space="preserve"><value>Toitumine</value></data>
+    <data name="Health" xml:space="preserve"><value>Tervis</value></data>
+    <data name="Goals" xml:space="preserve"><value>Eesmärgid</value></data>
+    <data name="TodaysCalories" xml:space="preserve"><value>Tänased kalorid</value></data>
+    <data name="TodaysProtein" xml:space="preserve"><value>Tänane valk</value></data>
+    <data name="CurrentWeight" xml:space="preserve"><value>Praegune kaal</value></data>
+    <data name="SleepQuality" xml:space="preserve"><value>Unekvaliteet</value></data>
+    <data name="ActiveTrainingPlan" xml:space="preserve"><value>Aktiivne treeningplaan</value></data>
+    <data name="ActiveMealPlan" xml:space="preserve"><value>Aktiivne toitumisplaan</value></data>
+    <data name="LogWorkout" xml:space="preserve"><value>Lisa treening</value></data>
+    <data name="LogMeal" xml:space="preserve"><value>Lisa söögikord</value></data>
+    <data name="LogHealth" xml:space="preserve"><value>Lisa terviseandmed</value></data>
+    <data name="NoDataYet" xml:space="preserve"><value>Andmed puuduvad</value></data>
+    <data name="Welcome" xml:space="preserve"><value>Tere tulemast</value></data>
+    <data name="CoachView" xml:space="preserve"><value>Treeneri vaade</value></data>
+    <data name="Admin" xml:space="preserve"><value>Administraator</value></data>
+    <data name="Login" xml:space="preserve"><value>Logi sisse</value></data>
+    <data name="Logout" xml:space="preserve"><value>Logi välja</value></data>
+    <data name="Register" xml:space="preserve"><value>Registreeru</value></data>
+    <data name="Save" xml:space="preserve"><value>Salvesta</value></data>
+    <data name="Cancel" xml:space="preserve"><value>Tühista</value></data>
+    <data name="Delete" xml:space="preserve"><value>Kustuta</value></data>
+    <data name="Edit" xml:space="preserve"><value>Muuda</value></data>
+    <data name="Create" xml:space="preserve"><value>Loo</value></data>
+    <data name="Back" xml:space="preserve"><value>Tagasi</value></data>
+    <data name="Name" xml:space="preserve"><value>Nimi</value></data>
+    <data name="Description" xml:space="preserve"><value>Kirjeldus</value></data>
+    <data name="Type" xml:space="preserve"><value>Tüüp</value></data>
+    <data name="Date" xml:space="preserve"><value>Kuupäev</value></data>
+    <data name="Actions" xml:space="preserve"><value>Tegevused</value></data>
+    <data name="AdminPanel" xml:space="preserve"><value>Administraatori paneel</value></data>
+    <data name="ManageApplicationData" xml:space="preserve"><value>Halda rakenduse andmeid</value></data>
+    <data name="Exercises" xml:space="preserve"><value>Harjutused</value></data>
+    <data name="Ingredients" xml:space="preserve"><value>Toiduained</value></data>
+    <data name="Users" xml:space="preserve"><value>Kasutajad</value></data>
+    <data name="CoachTraineeRelations" xml:space="preserve"><value>Treeneri-treenitava suhted</value></data>
+    <data name="Manage" xml:space="preserve"><value>Halda</value></data>
+    <data name="MyCoaches" xml:space="preserve"><value>Minu treenerid</value></data>
+    <data name="Administration" xml:space="preserve"><value>Administreerimine</value></data>
+    <data name="Coaching" xml:space="preserve"><value>Treenimine</value></data>
+    <data name="Main" xml:space="preserve"><value>Peamine</value></data>
+    <data name="WelcomeBack" xml:space="preserve"><value>Tere tulemast tagasi</value></data>
+    <data name="SignInToYourAccount" xml:space="preserve"><value>Logi sisse oma FitTracker kontosse</value></data>
+    <data name="Email" xml:space="preserve"><value>E-post</value></data>
+    <data name="Password" xml:space="preserve"><value>Parool</value></data>
+    <data name="RememberMe" xml:space="preserve"><value>Jäta mind meelde</value></data>
+    <data name="SignIn" xml:space="preserve"><value>Logi sisse</value></data>
+    <data name="DontHaveAccount" xml:space="preserve"><value>Kontot pole?</value></data>
+    <data name="CreateAnAccount" xml:space="preserve"><value>Loo konto</value></data>
+    <data name="StartTrackingJourney" xml:space="preserve"><value>Alusta oma treeninguteekonna jälgimist</value></data>
+    <data name="FirstName" xml:space="preserve"><value>Eesnimi</value></data>
+    <data name="LastName" xml:space="preserve"><value>Perekonnanimi</value></data>
+    <data name="ConfirmPassword" xml:space="preserve"><value>Kinnita parool</value></data>
+    <data name="CreateAccount" xml:space="preserve"><value>Loo konto</value></data>
+    <data name="AlreadyHaveAccount" xml:space="preserve"><value>Kas sul on juba konto?</value></data>
+    <data name="DashboardSubtitle" xml:space="preserve"><value>Siin on sinu tänane treeninguülevaade</value></data>
+    <data name="LogHealthBtn" xml:space="preserve"><value>Lisa tervis</value></data>
+    <data name="CreateGoalBtn" xml:space="preserve"><value>Loo eesmärk</value></data>
+    <data name="GoalLabel" xml:space="preserve"><value>Eesmärk</value></data>
+    <data name="TargetLabel" xml:space="preserve"><value>Sihtmärk</value></data>
+    <data name="RestingHRLabel" xml:space="preserve"><value>Puhkepulss</value></data>
+    <data name="CoachLabel" xml:space="preserve"><value>Treener</value></data>
+    <data name="UntilLabel" xml:space="preserve"><value>Kuni</value></data>
+    <data name="DailyTargetLabel" xml:space="preserve"><value>Päevane sihtmärk</value></data>
+    <data name="View" xml:space="preserve"><value>Vaata</value></data>
+    <data name="BrowseWorkouts" xml:space="preserve"><value>Sirvi treeninguid</value></data>
+    <data name="BrowseNutrition" xml:space="preserve"><value>Sirvi toitumist</value></data>
+    <data name="ProteinShort" xml:space="preserve"><value>valku</value></data>
+    <data name="MyCoachesSubtitle" xml:space="preserve"><value>Võta ühendust treeneriga, et saada isiklikku tagasisidet oma treeningutele ja tervisele.</value></data>
+    <data name="PendingRequests" xml:space="preserve"><value>Ootel taotlused</value></data>
+    <data name="Pending" xml:space="preserve"><value>Ootel</value></data>
+    <data name="Requested" xml:space="preserve"><value>Taotletud</value></data>
+    <data name="CancelRequest" xml:space="preserve"><value>Tühista taotlus</value></data>
+    <data name="ConfirmCancelRequest" xml:space="preserve"><value>Kas tühistada see taotlus?</value></data>
+    <data name="ConnectedCoaches" xml:space="preserve"><value>Ühendatud treenerid</value></data>
+    <data name="Active" xml:space="preserve"><value>Aktiivne</value></data>
+    <data name="Inactive" xml:space="preserve"><value>Mitteaktiivne</value></data>
+    <data name="ConnectedSince" xml:space="preserve"><value>Ühendatud alates</value></data>
+    <data name="Disconnect" xml:space="preserve"><value>Katkesta ühendus</value></data>
+    <data name="ConfirmDisconnect" xml:space="preserve"><value>Kas katkestada ühendus selle treeneriga?</value></data>
+    <data name="AvailableCoaches" xml:space="preserve"><value>Saadaolevad treenerid</value></data>
+    <data name="NoCoachesAvailable" xml:space="preserve"><value>Praegu pole treenereid saadaval.</value></data>
+    <data name="Connected" xml:space="preserve"><value>Ühendatud</value></data>
+    <data name="RequestPending" xml:space="preserve"><value>Taotlus ootel</value></data>
+    <data name="SendRequest" xml:space="preserve"><value>Saada taotlus</value></data>
+    <data name="WorkoutsSubtitle" xml:space="preserve"><value>Jälgi oma treeningplaane ja sooritust</value></data>
+    <data name="TrainingPlanTab" xml:space="preserve"><value>Treeningplaan</value></data>
+    <data name="WorkoutHistory" xml:space="preserve"><value>Treeningute ajalugu</value></data>
+    <data name="ExerciseLibrary" xml:space="preserve"><value>Harjutuste raamatukogu</value></data>
+    <data name="NoActiveTrainingPlan" xml:space="preserve"><value>Aktiivne treeningplaan puudub. Palu treeneril see määrata või loo enda oma.</value></data>
+    <data name="AddWorkoutBtn" xml:space="preserve"><value>Lisa treening</value></data>
+    <data name="NoWorkoutsInPlan" xml:space="preserve"><value>Selles plaanis pole veel treeninguid. Klõpsa "Lisa treening", et alustada.</value></data>
+    <data name="OngoingPlan" xml:space="preserve"><value>käimas</value></data>
+    <data name="Search" xml:space="preserve"><value>Otsi</value></data>
+    <data name="From" xml:space="preserve"><value>Alates</value></data>
+    <data name="To" xml:space="preserve"><value>Kuni</value></data>
+    <data name="Filter" xml:space="preserve"><value>Filtreeri</value></data>
+    <data name="Clear" xml:space="preserve"><value>Tühjenda</value></data>
+    <data name="WorkoutSearchPlaceholder" xml:space="preserve"><value>Treeningu nimi või märkmed...</value></data>
+    <data name="NoWorkoutHistory" xml:space="preserve"><value>Treeningute ajalugu ei leitud.</value></data>
+    <data name="ExerciseHeader" xml:space="preserve"><value>Harjutus</value></data>
+    <data name="SetsHeader" xml:space="preserve"><value>Seeriad</value></data>
+    <data name="RepsHeader" xml:space="preserve"><value>Kordused</value></data>
+    <data name="WeightHeader" xml:space="preserve"><value>Raskus</value></data>
+    <data name="NoExercisesRecorded" xml:space="preserve"><value>Harjutusi pole salvestatud.</value></data>
+    <data name="AllTypes" xml:space="preserve"><value>Kõik tüübid</value></data>
+    <data name="SearchExercises" xml:space="preserve"><value>Otsi harjutusi...</value></data>
+    <data name="GeneralType" xml:space="preserve"><value>Üldine</value></data>
+    <data name="ExerciseCount" xml:space="preserve"><value>harjutust</value></data>
+    <data name="EditTitle" xml:space="preserve"><value>Muuda</value></data>
+    <data name="EditWorkoutTitle" xml:space="preserve"><value>Muuda treeningut</value></data>
+    <data name="RecentWorkoutsLabel" xml:space="preserve"><value>Hiljutised treeningud</value></data>
+    <data name="PrefillFromSavedWorkout" xml:space="preserve"><value>Eeltäida salvestatud treeningust</value></data>
+    <data name="OptionalSelectPrefill" xml:space="preserve"><value>-- Valikuline: vali eeltäitmiseks --</value></data>
+    <data name="OrAddManually" xml:space="preserve"><value>Või lisa harjutused käsitsi allpool.</value></data>
+    <data name="WorkoutNameLabel" xml:space="preserve"><value>Treeningu nimi</value></data>
+    <data name="WorkoutNamePlaceholder" xml:space="preserve"><value>nt Push Day, Leg Day...</value></data>
+    <data name="WorkoutNameHelp" xml:space="preserve"><value>Anna oma treeningule nimi. Kui jätad tühjaks, kasutatakse vaikenime.</value></data>
+    <data name="ExercisesLabel" xml:space="preserve"><value>Harjutused</value></data>
+    <data name="AddExerciseBtn" xml:space="preserve"><value>Lisa harjutus</value></data>
+    <data name="ClickAddExerciseHelp" xml:space="preserve"><value>Klõpsa "Lisa harjutus", et valida harjutused raamatukogust, või vali eespool salvestatud treening eeltäitmiseks.</value></data>
+    <data name="ClickAddExerciseShort" xml:space="preserve"><value>Klõpsa "Lisa harjutus", et valida harjutused raamatukogust.</value></data>
+    <data name="NotesLabel" xml:space="preserve"><value>Märkmed</value></data>
+    <data name="NotesPlaceholder" xml:space="preserve"><value>Kuidas treening tundus?</value></data>
+    <data name="SaveWorkoutBtn" xml:space="preserve"><value>Salvesta treening</value></data>
+    <data name="WeightKgUnit" xml:space="preserve"><value>Raskus (kg)</value></data>
+    <data name="DragToReorder" xml:space="preserve"><value>Lohista ümber järjestamiseks</value></data>
+    <data name="Remove" xml:space="preserve"><value>Eemalda</value></data>
+    <data name="AddBtn" xml:space="preserve"><value>Lisa</value></data>
+    <data name="NoExercisesFound" xml:space="preserve"><value>Harjutusi ei leitud.</value></data>
+    <data name="AddWorkoutToPlanTitle" xml:space="preserve"><value>Lisa treening plaani</value></data>
+    <data name="AddToPlan" xml:space="preserve"><value>Lisa plaani</value></data>
+    <data name="NutritionSubtitle" xml:space="preserve"><value>Jälgi oma söögikordi ja päevast toitumist</value></data>
+    <data name="TodayNutrition" xml:space="preserve"><value>Tänane toitumine</value></data>
+    <data name="Calories" xml:space="preserve"><value>Kalorid</value></data>
+    <data name="Protein" xml:space="preserve"><value>Valk</value></data>
+    <data name="Fat" xml:space="preserve"><value>Rasv</value></data>
+    <data name="Carbs" xml:space="preserve"><value>Süsivesikud</value></data>
+    <data name="TodayMeals" xml:space="preserve"><value>Tänased söögikorrad</value></data>
+    <data name="NoMealsLogged" xml:space="preserve"><value>Täna pole söögikordi lisatud.</value></data>
+    <data name="IngredientHeader" xml:space="preserve"><value>Toiduaine</value></data>
+    <data name="AmountHeader" xml:space="preserve"><value>Kogus</value></data>
+    <data name="KcalHeader" xml:space="preserve"><value>kcal</value></data>
+    <data name="ProteinHeader" xml:space="preserve"><value>Valk</value></data>
+    <data name="FatHeader" xml:space="preserve"><value>Rasv</value></data>
+    <data name="CarbsHeader" xml:space="preserve"><value>Süsivesikud</value></data>
+    <data name="NoIngredientsRecorded" xml:space="preserve"><value>Toiduaineid pole salvestatud.</value></data>
+    <data name="MealPlanTab" xml:space="preserve"><value>Toitumisplaan</value></data>
+    <data name="MealHistory" xml:space="preserve"><value>Söögikordade ajalugu</value></data>
+    <data name="IngredientLibrary" xml:space="preserve"><value>Toiduainete raamatukogu</value></data>
+    <data name="NoActiveMealPlan" xml:space="preserve"><value>Aktiivset toitumisplaani pole määratud.</value></data>
+    <data name="DailyTargets" xml:space="preserve"><value>Päevased sihtmärgid</value></data>
+    <data name="PlanDetails" xml:space="preserve"><value>Plaani üksikasjad</value></data>
+    <data name="MealsInPlan" xml:space="preserve"><value>Söögikorrad plaanis</value></data>
+    <data name="NoMealsInPlan" xml:space="preserve"><value>Selles plaanis pole veel söögikordi määratletud.</value></data>
+    <data name="NoIngredientsForMeal" xml:space="preserve"><value>Sellele söögikorrale pole toiduaineid määratletud.</value></data>
+    <data name="MealSearchPlaceholder" xml:space="preserve"><value>Söögikorra nimi...</value></data>
+    <data name="NoMealHistory" xml:space="preserve"><value>Söögikordade ajalugu ei leitud.</value></data>
+    <data name="SearchIngredients" xml:space="preserve"><value>Otsi toiduaineid...</value></data>
+    <data name="EditMealTitle" xml:space="preserve"><value>Muuda söögikorda</value></data>
+    <data name="RecentMealsLabel" xml:space="preserve"><value>Hiljutised söögikorrad</value></data>
+    <data name="FromSavedMeals" xml:space="preserve"><value>Salvestatud söögikordadest</value></data>
+    <data name="CustomMeal" xml:space="preserve"><value>Kohandatud söögikord</value></data>
+    <data name="SelectMeal" xml:space="preserve"><value>Vali söögikord</value></data>
+    <data name="SelectOption" xml:space="preserve"><value>-- Vali --</value></data>
+    <data name="NoSavedMealsYet" xml:space="preserve"><value>Salvestatud söögikordi pole veel. Kasuta vahekaarti "Kohandatud söögikord", et luua, või palu treeneril määrata söögikorrad.</value></data>
+    <data name="MealNameLabel" xml:space="preserve"><value>Söögikorra nimi</value></data>
+    <data name="MealNamePlaceholder" xml:space="preserve"><value>nt Kana ja riis</value></data>
+    <data name="IngredientsLabel" xml:space="preserve"><value>Toiduained</value></data>
+    <data name="AddIngredientBtn" xml:space="preserve"><value>Lisa toiduaine</value></data>
+    <data name="ClickAddIngredient" xml:space="preserve"><value>Klõpsa "Lisa toiduaine", et koostada oma kohandatud söögikord.</value></data>
+    <data name="NoIngredientsFound" xml:space="preserve"><value>Toiduaineid ei leitud.</value></data>
+    <data name="SaveMealBtn" xml:space="preserve"><value>Salvesta söögikord</value></data>
+    <data name="HealthMetrics" xml:space="preserve"><value>Tervisenäitajad</value></data>
+    <data name="HealthSubtitle" xml:space="preserve"><value>Jälgi oma kaalu, und ja elutähtsaid näitajaid</value></data>
+    <data name="FromYesterday" xml:space="preserve"><value>eilsest</value></data>
+    <data name="LastNightSleep" xml:space="preserve"><value>Eilne uneaeg</value></data>
+    <data name="HoursLabel" xml:space="preserve"><value>tundi</value></data>
+    <data name="AvgLabel" xml:space="preserve"><value>Keskmine</value></data>
+    <data name="RestingHeartRate" xml:space="preserve"><value>Puhkepulss</value></data>
+    <data name="NormalRange" xml:space="preserve"><value>Normaalne vahemik: 60-100 lööki/min</value></data>
+    <data name="WeightTrend" xml:space="preserve"><value>Kaalu trend</value></data>
+    <data name="SleepTrend" xml:space="preserve"><value>Une trend</value></data>
+    <data name="SearchNotes" xml:space="preserve"><value>Otsi märkmeid</value></data>
+    <data name="SearchMoodNotes" xml:space="preserve"><value>Otsi tuju/märkmeid...</value></data>
+    <data name="HealthLogHistory" xml:space="preserve"><value>Tervisepäeviku ajalugu</value></data>
+    <data name="NoHealthDataYet" xml:space="preserve"><value>Terviseandmeid pole veel. Lisa oma esimene sissekanne!</value></data>
+    <data name="WeightKgHeader" xml:space="preserve"><value>Kaal (kg)</value></data>
+    <data name="SleepHeader" xml:space="preserve"><value>Uni (h)</value></data>
+    <data name="HeartRateHeader" xml:space="preserve"><value>Pulss</value></data>
+    <data name="MoodNotes" xml:space="preserve"><value>Tuju/Märkmed</value></data>
+    <data name="LogHealthDataTitle" xml:space="preserve"><value>Lisa terviseandmed</value></data>
+    <data name="BodyWeightKg" xml:space="preserve"><value>Kehakaal (kg)</value></data>
+    <data name="HoursOfSleep" xml:space="preserve"><value>Une tundide arv</value></data>
+    <data name="RestingHeartRateBpm" xml:space="preserve"><value>Puhkepulss (lööki/min)</value></data>
+    <data name="MoodNotesLabel" xml:space="preserve"><value>Tuju / Märkmed</value></data>
+    <data name="MoodPlaceholder" xml:space="preserve"><value>Suurepärane, väsinud, lihased valusad...</value></data>
+    <data name="GoalsSubtitle" xml:space="preserve"><value>Sea ja jälgi oma treeninguteesmärke</value></data>
+    <data name="ActiveGoalsStat" xml:space="preserve"><value>Aktiivsed eesmärgid</value></data>
+    <data name="CompletedGoalsStat" xml:space="preserve"><value>Täidetud eesmärgid</value></data>
+    <data name="AverageProgress" xml:space="preserve"><value>Keskmine edenemine</value></data>
+    <data name="SearchGoals" xml:space="preserve"><value>Otsi eesmärke...</value></data>
+    <data name="ActiveGoalsHeader" xml:space="preserve"><value>Aktiivsed eesmärgid</value></data>
+    <data name="NoActiveGoals" xml:space="preserve"><value>Aktiivseid eesmärke pole. Loo oma esimene eesmärk!</value></data>
+    <data name="DaysLeft" xml:space="preserve"><value>päeva jäänud</value></data>
+    <data name="Progress" xml:space="preserve"><value>Edenemine</value></data>
+    <data name="CompleteSuffix" xml:space="preserve"><value>täidetud</value></data>
+    <data name="UpdateBtn" xml:space="preserve"><value>Uuenda</value></data>
+    <data name="CompletedGoalsHeader" xml:space="preserve"><value>Täidetud eesmärgid</value></data>
+    <data name="CreateGoalTitle" xml:space="preserve"><value>Loo eesmärk</value></data>
+    <data name="GoalNameLabel" xml:space="preserve"><value>Eesmärgi nimi</value></data>
+    <data name="GoalNamePlaceholder" xml:space="preserve"><value>nt Saavuta 85 kg kehakaal</value></data>
+    <data name="OptionalDescriptionPlaceholder" xml:space="preserve"><value>Valikuline kirjeldus</value></data>
+    <data name="GoalType" xml:space="preserve"><value>Eesmärgi tüüp</value></data>
+    <data name="SelectTypeOption" xml:space="preserve"><value>-- Vali tüüp --</value></data>
+    <data name="GoalTypeWeight" xml:space="preserve"><value>Kaal</value></data>
+    <data name="GoalTypePerformance" xml:space="preserve"><value>Sooritus</value></data>
+    <data name="GoalTypeNutrition" xml:space="preserve"><value>Toitumine</value></data>
+    <data name="GoalTypeOther" xml:space="preserve"><value>Muu</value></data>
+    <data name="CurrentValue" xml:space="preserve"><value>Praegune väärtus</value></data>
+    <data name="TargetValue" xml:space="preserve"><value>Sihtväärtus</value></data>
+    <data name="StartDate" xml:space="preserve"><value>Alguskuupäev</value></data>
+    <data name="DeadlineLabel" xml:space="preserve"><value>Tähtaeg</value></data>
+    <data name="CreateGoalBtnSave" xml:space="preserve"><value>Loo eesmärk</value></data>
+    <data name="CoachViewSubtitle" xml:space="preserve"><value>Vaata ja halda oma treenitavaid</value></data>
+    <data name="MyTrainees" xml:space="preserve"><value>Minu treenitavad</value></data>
+    <data name="NoActiveTraineesYet" xml:space="preserve"><value>Aktiivseid treenitavaid pole veel</value></data>
+    <data name="NoActiveTraineesHelp" xml:space="preserve"><value>Treenitavad saavad saata ühenduse taotluse lehelt "Minu treenerid".</value></data>
+    <data name="ViewDetails" xml:space="preserve"><value>Vaata üksikasju</value></data>
+    <data name="AcceptBtn" xml:space="preserve"><value>Nõustu</value></data>
+    <data name="DeclineBtn" xml:space="preserve"><value>Keeldu</value></data>
+    <data name="ProcessingBtn" xml:space="preserve"><value>Töötlemisel...</value></data>
+    <data name="ConfirmDecline" xml:space="preserve"><value>Kas keelduda sellest taotlusest?</value></data>
+    <data name="ErrorPrefix" xml:space="preserve"><value>Viga</value></data>
+    <data name="CouldNotProcess" xml:space="preserve"><value>Taotlust ei saanud töödelda.</value></data>
+    <data name="NetworkError" xml:space="preserve"><value>Võrgu viga</value></data>
+    <data name="TraineeDetailTitle" xml:space="preserve"><value>Treenitava üksikasjad</value></data>
+    <data name="BackToTrainees" xml:space="preserve"><value>Tagasi treenitavate juurde</value></data>
+    <data name="WorkoutPlanBtn" xml:space="preserve"><value>Treeningplaan</value></data>
+    <data name="MealPlanBtn" xml:space="preserve"><value>Toitumisplaan</value></data>
+    <data name="WorkoutPlansHeader" xml:space="preserve"><value>Treeningplaanid</value></data>
+    <data name="MealPlansHeader" xml:space="preserve"><value>Toitumisplaanid</value></data>
+    <data name="NewBtn" xml:space="preserve"><value>+ Uus</value></data>
+    <data name="NoWorkoutPlansAssigned" xml:space="preserve"><value>Treeningplaane pole määratud.</value></data>
+    <data name="NoMealPlansAssigned" xml:space="preserve"><value>Toitumisplaane pole määratud.</value></data>
+    <data name="RecentWorkoutsHeader" xml:space="preserve"><value>Hiljutised treeningud</value></data>
+    <data name="RecentHealthData" xml:space="preserve"><value>Hiljutised terviseandmed</value></data>
+    <data name="NoWorkoutLogsYet" xml:space="preserve"><value>Treeningusissekandeid pole veel.</value></data>
+    <data name="LeaveFeedback" xml:space="preserve"><value>Jäta tagasiside...</value></data>
+    <data name="SendBtn" xml:space="preserve"><value>Saada</value></data>
+    <data name="DateHeader" xml:space="preserve"><value>Kuupäev</value></data>
+    <data name="WeightHeader2" xml:space="preserve"><value>Kaal</value></data>
+    <data name="SleepHeader2" xml:space="preserve"><value>Uni</value></data>
+    <data name="HrHeader" xml:space="preserve"><value>Pulss</value></data>
+    <data name="NoHealthData" xml:space="preserve"><value>Terviseandmeid pole.</value></data>
+    <data name="GoalsHeader" xml:space="preserve"><value>Eesmärgid</value></data>
+    <data name="NoActiveGoalsShort" xml:space="preserve"><value>Aktiivseid eesmärke pole.</value></data>
+    <data name="ConfirmDeleteWp" xml:space="preserve"><value>Kas kustutada see treeningplaan?</value></data>
+    <data name="ConfirmDeleteMp" xml:space="preserve"><value>Kas kustutada see toitumisplaan?</value></data>
+    <data name="EditPrefix" xml:space="preserve"><value>Muuda</value></data>
+    <data name="EditWorkoutPlanTitle" xml:space="preserve"><value>Muuda treeningplaani</value></data>
+    <data name="CreateWorkoutPlanTitle" xml:space="preserve"><value>Loo treeningplaan</value></data>
+    <data name="BackToLabel" xml:space="preserve"><value>Tagasi</value></data>
+    <data name="ForLabel" xml:space="preserve"><value>Kasutajale</value></data>
+    <data name="PlanDetailsHeader" xml:space="preserve"><value>Plaani üksikasjad</value></data>
+    <data name="PlanName" xml:space="preserve"><value>Plaani nimi</value></data>
+    <data name="StrengthBuildingPlaceholder" xml:space="preserve"><value>nt Jõutreening - Nädal 1-4</value></data>
+    <data name="OptionalDescription" xml:space="preserve"><value>Kirjeldus (valikuline)</value></data>
+    <data name="BriefOverviewPlaceholder" xml:space="preserve"><value>Plaani lühiülevaade</value></data>
+    <data name="EndDateOptional" xml:space="preserve"><value>Lõppkuupäev (valikuline)</value></data>
+    <data name="WorkoutsHeader" xml:space="preserve"><value>Treeningud</value></data>
+    <data name="ClickAddWorkout" xml:space="preserve"><value>Klõpsa "Lisa treening", et alustada plaani koostamist.</value></data>
+    <data name="WorkoutNamePlanPlaceholder" xml:space="preserve"><value>Treeningu nimi (nt Push Day)</value></data>
+    <data name="DescOptionalPlaceholder" xml:space="preserve"><value>Kirjeldus (valikuline)</value></data>
+    <data name="ClickAddExerciseHint" xml:space="preserve"><value>Klõpsa "Lisa harjutus", et lisada harjutusi sellele treeningule</value></data>
+    <data name="CreatePlanBtn" xml:space="preserve"><value>Loo plaan</value></data>
+    <data name="EditMealPlanTitle" xml:space="preserve"><value>Muuda toitumisplaani</value></data>
+    <data name="CreateMealPlanTitle" xml:space="preserve"><value>Loo toitumisplaan</value></data>
+    <data name="BulkingPlaceholder" xml:space="preserve"><value>nt Massikasvatamise dieet - Faas 1</value></data>
+    <data name="BriefOverviewShort" xml:space="preserve"><value>Lühiülevaade</value></data>
+    <data name="DailyKcalTargetLabel" xml:space="preserve"><value>Päevane kcal sihtmärk</value></data>
+    <data name="DailyKcalPlaceholder" xml:space="preserve"><value>nt 2500</value></data>
+    <data name="DailyProteinTargetLabel" xml:space="preserve"><value>Päevane valgu sihtmärk (g)</value></data>
+    <data name="DailyProteinPlaceholder" xml:space="preserve"><value>nt 150</value></data>
+    <data name="NutritionNotesOptional" xml:space="preserve"><value>Toitumismärkmed (valikuline)</value></data>
+    <data name="NutritionNotesPlaceholder" xml:space="preserve"><value>Täiendavad juhised treenitavale...</value></data>
+    <data name="MealsHeader" xml:space="preserve"><value>Söögikorrad</value></data>
+    <data name="AddMealBtn" xml:space="preserve"><value>Lisa söögikord</value></data>
+    <data name="ClickAddMeal" xml:space="preserve"><value>Klõpsa "Lisa söögikord", et alustada toitumisplaani koostamist.</value></data>
+    <data name="MealNamePlanPlaceholder" xml:space="preserve"><value>Söögikorra nimi (nt Hommikusöök)</value></data>
+    <data name="ClickAddIngredientHint" xml:space="preserve"><value>Klõpsa "Lisa toiduaine", et lisada toiduaineid sellele söögikorrale</value></data>
+    <data name="CreateMealPlanBtn" xml:space="preserve"><value>Loo toitumisplaan</value></data>
+    <data name="WorkoutPlanTitleCoach" xml:space="preserve"><value>Treeningplaan</value></data>
+    <data name="MealPlanTitleCoach" xml:space="preserve"><value>Toitumisplaan</value></data>
+    <data name="KcalPerDay" xml:space="preserve"><value>kcal/päevas</value></data>
+    <data name="ProteinPerDayG" xml:space="preserve"><value>g valku/päevas</value></data>
+    <data name="NutritionNotesHeader" xml:space="preserve"><value>Toitumismärkmed</value></data>
+    <data name="NoIngredients" xml:space="preserve"><value>Toiduaineid pole.</value></data>
+    <data name="NoMealsInPlanCoach" xml:space="preserve"><value>Selles plaanis pole söögikordi.</value></data>
+    <data name="NoWorkoutsInPlanCoach" xml:space="preserve"><value>Selles plaanis pole treeninguid.</value></data>
+    <data name="ManageExercises" xml:space="preserve"><value>Halda harjutusi</value></data>
+    <data name="ManageIngredients" xml:space="preserve"><value>Halda toiduaineid</value></data>
+    <data name="ManageExerciseLibrary" xml:space="preserve"><value>Halda harjutuste raamatukogu</value></data>
+    <data name="ManageIngredientLibrary" xml:space="preserve"><value>Halda toiduainete raamatukogu</value></data>
+    <data name="AddExerciseTitle" xml:space="preserve"><value>Lisa harjutus</value></data>
+    <data name="AddIngredientTitle" xml:space="preserve"><value>Lisa toiduaine</value></data>
+    <data name="NameEnglish" xml:space="preserve"><value>Nimi (inglise)</value></data>
+    <data name="NameEstonian" xml:space="preserve"><value>Nimi (eesti)</value></data>
+    <data name="TypeOrMuscle" xml:space="preserve"><value>Tüüp / Lihasgrupp</value></data>
+    <data name="MuscleGroupPlaceholder" xml:space="preserve"><value>nt Rind, Jalad, Käed</value></data>
+    <data name="ConfirmDelete" xml:space="preserve"><value>Kas kustutada?</value></data>
+    <data name="ChickenBreastPlaceholder" xml:space="preserve"><value>nt Chicken Breast</value></data>
+    <data name="ChickenEstPlaceholder" xml:space="preserve"><value>nt Kanafilee</value></data>
+    <data name="KcalPer100g" xml:space="preserve"><value>kcal / 100g</value></data>
+    <data name="ProteinPer100g" xml:space="preserve"><value>Valk / 100g (g)</value></data>
+    <data name="FatPer100g" xml:space="preserve"><value>Rasv / 100g (g)</value></data>
+    <data name="CarbsPer100g" xml:space="preserve"><value>Süsivesikud / 100g (g)</value></data>
+    <data name="NameEnHeader" xml:space="preserve"><value>Nimi (EN)</value></data>
+    <data name="AssignCoachTrainee" xml:space="preserve"><value>Määra treener treenitavale</value></data>
+    <data name="SelectCoach" xml:space="preserve"><value>-- Vali treener --</value></data>
+    <data name="SelectTrainee" xml:space="preserve"><value>-- Vali treenitav --</value></data>
+    <data name="Coach" xml:space="preserve"><value>Treener</value></data>
+    <data name="Trainee" xml:space="preserve"><value>Treenitav</value></data>
+    <data name="Assign" xml:space="preserve"><value>Määra</value></data>
+    <data name="ActiveRelations" xml:space="preserve"><value>Aktiivsed suhted</value></data>
+    <data name="NoActiveRelations" xml:space="preserve"><value>Aktiivseid suhteid pole.</value></data>
+    <data name="EndedRelations" xml:space="preserve"><value>Lõpetatud suhted</value></data>
+    <data name="Started" xml:space="preserve"><value>Algus</value></data>
+    <data name="Ended" xml:space="preserve"><value>Lõpp</value></data>
+    <data name="Since" xml:space="preserve"><value>Alates</value></data>
+    <data name="ConfirmEndRelation" xml:space="preserve"><value>Kas lõpetada see suhe?</value></data>
+    <data name="EndBtn" xml:space="preserve"><value>Lõpeta</value></data>
+    <data name="BackToAdmin" xml:space="preserve"><value>Tagasi administraatori juurde</value></data>
+    <data name="ManageAppData" xml:space="preserve"><value>Halda rakenduse andmeid</value></data>
+    <data name="KcalPer100gHeader" xml:space="preserve"><value>kcal/100g</value></data>
+    <data name="ErrorTitle" xml:space="preserve"><value>Viga.</value></data>
+    <data name="ErrorOccurred" xml:space="preserve"><value>Teie päringu töötlemisel tekkis viga.</value></data>
+    <data name="RequestIdLabel" xml:space="preserve"><value>Päringu ID:</value></data>
+    <data name="DevModeHeader" xml:space="preserve"><value>Arendusrežiim</value></data>
+    <data name="DevModeP1" xml:space="preserve"><value>Arenduskeskkonda lülitumine kuvab tekkinud vea kohta üksikasjalikumat teavet.</value></data>
+    <data name="DevModeP2" xml:space="preserve"><value>Arenduskeskkond ei tohiks olla juurutatud rakendustes sisse lülitatud. See võib põhjustada erandite tundliku teabe kuvamist lõppkasutajatele. Kohaliku silumise jaoks lülita arenduskeskkond sisse, määrates keskkonnamuutuja ASPNETCORE_ENVIRONMENT väärtuseks Development, ja taaskäivita rakendus.</value></data>
+    <data name="PrivacyPolicy" xml:space="preserve"><value>Privaatsuspoliitika</value></data>
+    <data name="PrivacyDetail" xml:space="preserve"><value>Kasuta seda lehte oma saidi privaatsuspoliitika üksikasjade kirjeldamiseks.</value></data>
+    <data name="Profile" xml:space="preserve"><value>Profiil</value></data>
+</root>

@@ -1,0 +1,62 @@
+@model AdminIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Admin;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.AdminPanel</h2>
+        <p>@App.Resources.Views.Home.ManageAppData</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-icon ft-stat-icon-blue mx-auto mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767-1.768a2 2 0 1 1-2.829-2.829l-1.767-1.767a2 2 0 1 1-2.829-2.829L2.879 5.708a2 2 0 0 1 2.828-2.829l3.758 3.758a2 2 0 0 1 2.828 2.828l1.768 1.768a2 2 0 0 1 2.828 2.829l1.768 1.767a2 2 0 0 1 0 2.828z"/></svg>
+                </div>
+                <div class="ft-stat-value">@Model.ExerciseCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.Exercises</span>
+                <a asp-area="Admin" asp-action="Exercises" class="btn btn-dark btn-sm w-100 mt-3">@App.Resources.Views.Home.Manage</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-icon ft-stat-icon-green mx-auto mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h6v6H2z"/><path d="m3.5 5.5 7 7"/><path d="M5 2v6"/><path d="M2 5h6"/></svg>
+                </div>
+                <div class="ft-stat-value">@Model.IngredientCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.Ingredients</span>
+                <a asp-area="Admin" asp-action="Ingredients" class="btn btn-dark btn-sm w-100 mt-3">@App.Resources.Views.Home.Manage</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-icon ft-stat-icon-amber mx-auto mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                </div>
+                <div class="ft-stat-value">@Model.UserCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.Users</span>
+                <a asp-area="Admin" asp-action="Users" class="btn btn-dark btn-sm w-100 mt-3">@App.Resources.Views.Home.Manage</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body text-center">
+                <div class="ft-stat-icon ft-stat-icon-red mx-auto mb-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="ft-stat-value">@Model.RelationCount</div>
+                <span class="ft-stat-label">@App.Resources.Views.Home.CoachTraineeRelations</span>
+                <a asp-area="Admin" asp-action="Relations" class="btn btn-dark btn-sm w-100 mt-3">@App.Resources.Views.Home.Manage</a>
+            </div>
+        </div>
+    </div>
+</div>

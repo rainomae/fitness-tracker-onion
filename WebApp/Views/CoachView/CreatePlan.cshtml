@@ -1,0 +1,307 @@
+@model WebApp.ViewModels.CreateWorkoutPlanViewModel
+@{
+    var isEdit = ViewBag.PlanId != null;
+    ViewData["Title"] = isEdit ? App.Resources.Views.Home.EditWorkoutPlanTitle : App.Resources.Views.Home.CreateWorkoutPlanTitle;
+}
+
+<div class="mb-4">
+    <a asp-action="TraineeDetail" asp-route-traineeId="@Model.TraineeId" class="text-decoration-none d-inline-flex align-items-center gap-1" style="font-size:.8125rem">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        @App.Resources.Views.Home.BackToLabel @Model.Trainee?.FirstName @Model.Trainee?.LastName
+    </a>
+</div>
+
+<div class="ft-page-header">
+    <div>
+        <h2>@(isEdit ? App.Resources.Views.Home.EditWorkoutPlanTitle : App.Resources.Views.Home.CreateWorkoutPlanTitle)</h2>
+        <p>@App.Resources.Views.Home.ForLabel @Model.Trainee?.FirstName @Model.Trainee?.LastName</p>
+    </div>
+</div>
+
+<form asp-action="@(isEdit ? "EditWorkoutPlan" : "CreatePlan")" method="post" id="planForm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="TraineeId" />
+    @if (isEdit)
+    {
+        <input type="hidden" name="planId" value="@ViewBag.PlanId" />
+    }
+
+    <div class="card mb-3">
+        <div class="card-header fw-bold">@App.Resources.Views.Home.PlanDetailsHeader</div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="PlanName" class="form-label">@App.Resources.Views.Home.PlanName</label>
+                    <input asp-for="PlanName" class="form-control" placeholder="@App.Resources.Views.Home.StrengthBuildingPlaceholder" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="PlanDescription" class="form-label">@App.Resources.Views.Home.OptionalDescription</label>
+                    <input asp-for="PlanDescription" class="form-control" placeholder="@App.Resources.Views.Home.BriefOverviewPlaceholder" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Since" class="form-label">@App.Resources.Views.Home.StartDate</label>
+                    <input asp-for="Since" type="date" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Until" class="form-label">@App.Resources.Views.Home.EndDateOptional</label>
+                    <input asp-for="Until" type="date" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">@App.Resources.Views.Home.WorkoutsHeader</h5>
+        <button type="button" class="btn btn-outline-dark btn-sm" id="addWorkoutBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.25rem;vertical-align:-1px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            @App.Resources.Views.Home.AddWorkoutBtn
+        </button>
+    </div>
+
+    <div id="workoutsContainer"></div>
+
+    <script type="application/json" id="initialWorkoutsData">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Workouts, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }))</script>
+
+    <div id="noWorkouts" class="alert alert-info py-2 small">
+        @App.Resources.Views.Home.ClickAddWorkout
+    </div>
+
+    <div id="exercisePickerOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1050;align-items:center;justify-content:center">
+        <div style="background:#fff;border-radius:8px;width:100%;max-width:500px;max-height:80vh;display:flex;flex-direction:column;margin:1rem">
+            <div style="padding:1rem;border-bottom:1px solid #dee2e6">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h6 class="mb-0 fw-bold">@App.Resources.Views.Home.AddExerciseBtn</h6>
+                    <button type="button" class="btn-close" id="closePickerBtn"></button>
+                </div>
+                <input type="text" class="form-control form-control-sm" id="exerciseSearch" placeholder="@App.Resources.Views.Home.SearchExercises" />
+                <select class="form-select form-select-sm mt-2" id="exerciseTypeFilter">
+                    <option value="">@App.Resources.Views.Home.AllTypes</option>
+                </select>
+            </div>
+            <div id="exercisePickerList" style="overflow-y:auto;padding:0;flex:1"></div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+        <a asp-action="TraineeDetail" asp-route-traineeId="@Model.TraineeId" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.CreatePlanBtn</button>
+    </div>
+</form>
+
+@section Scripts {
+<script>
+(function() {
+    let workoutIndex = 0;
+    let allExercises = [];
+    let activeWorkoutIdx = null;
+    const workoutsContainer = document.getElementById('workoutsContainer');
+    const noWorkoutsMsg = document.getElementById('noWorkouts');
+    const overlay = document.getElementById('exercisePickerOverlay');
+    const searchInput = document.getElementById('exerciseSearch');
+    const typeFilter = document.getElementById('exerciseTypeFilter');
+    const pickerList = document.getElementById('exercisePickerList');
+
+    function updateNoWorkoutsMsg() {
+        noWorkoutsMsg.style.display = workoutsContainer.children.length === 0 ? 'block' : 'none';
+    }
+
+    function reindexExercises(workoutCard) {
+        const wIdx = workoutCard.getAttribute('data-workout-index');
+        const exerciseCards = workoutCard.querySelectorAll('.exercise-card');
+        exerciseCards.forEach((card, eIdx) => {
+            card.querySelector('.input-exercise-id').name = `Workouts[${wIdx}].Exercises[${eIdx}].ExerciseId`;
+            card.querySelector('.input-sets').name = `Workouts[${wIdx}].Exercises[${eIdx}].Sets`;
+            card.querySelector('.input-reps').name = `Workouts[${wIdx}].Exercises[${eIdx}].Reps`;
+            card.querySelector('.input-weight').name = `Workouts[${wIdx}].Exercises[${eIdx}].Weight`;
+        });
+    }
+
+    function addExerciseToWorkout(workoutCard, exerciseId, exerciseName, sets, reps, weight) {
+        const exercisesContainer = workoutCard.querySelector('.exercises-container');
+        const card = document.createElement('div');
+        card.className = 'card mb-2 exercise-card';
+        card.draggable = true;
+        card.innerHTML = `
+            <div class="card-body py-2">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="drag-handle" style="cursor:grab;color:var(--gray-400);display:flex;align-items:center" title="@App.Resources.Views.Home.DragToReorder">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+                        </span>
+                        <span class="fw-medium small">${exerciseName}</span>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 remove-ex-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+                <input type="hidden" class="input-exercise-id" value="${exerciseId}" />
+                <div class="row g-2">
+                    <div class="col-4">
+                        <input type="number" class="form-control form-control-sm input-sets" value="${sets}" min="1" placeholder="@App.Resources.Views.Home.SetsHeader" />
+                    </div>
+                    <div class="col-4">
+                        <input type="number" class="form-control form-control-sm input-reps" value="${reps}" min="1" placeholder="@App.Resources.Views.Home.RepsHeader" />
+                    </div>
+                    <div class="col-4">
+                        <input type="number" class="form-control form-control-sm input-weight" value="${weight}" step="0.5" min="0" placeholder="kg" />
+                    </div>
+                </div>
+            </div>`;
+        card.querySelector('.remove-ex-btn').addEventListener('click', () => {
+            card.remove();
+            reindexExercises(workoutCard);
+        });
+        exercisesContainer.appendChild(card);
+        reindexExercises(workoutCard);
+        initExerciseDragDrop(exercisesContainer, workoutCard);
+    }
+
+    function initExerciseDragDrop(exercisesContainer, workoutCard) {
+        let draggedEl = null;
+        exercisesContainer.ondragstart = function(e) {
+            const card = e.target.closest('.exercise-card');
+            if (!card) return;
+            draggedEl = card;
+            card.style.opacity = '0.4';
+            e.dataTransfer.effectAllowed = 'move';
+        };
+        exercisesContainer.ondragend = function() {
+            if (draggedEl) draggedEl.style.opacity = '1';
+            draggedEl = null;
+            exercisesContainer.querySelectorAll('.exercise-card').forEach(c => c.classList.remove('drag-over'));
+            reindexExercises(workoutCard);
+        };
+        exercisesContainer.ondragover = function(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            const target = e.target.closest('.exercise-card');
+            if (!target || target === draggedEl) return;
+            exercisesContainer.querySelectorAll('.exercise-card').forEach(c => c.classList.remove('drag-over'));
+            target.classList.add('drag-over');
+            const rect = target.getBoundingClientRect();
+            const midY = rect.top + rect.height / 2;
+            if (e.clientY < midY) exercisesContainer.insertBefore(draggedEl, target);
+            else exercisesContainer.insertBefore(draggedEl, target.nextSibling);
+        };
+        exercisesContainer.ondrop = function(e) { e.preventDefault(); };
+    }
+
+    function addWorkout() {
+        const wIdx = workoutIndex++;
+        const card = document.createElement('div');
+        card.className = 'card mb-3 workout-card';
+        card.setAttribute('data-workout-index', wIdx);
+        card.innerHTML = `
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <input type="text" name="Workouts[${wIdx}].WorkoutName" class="form-control form-control-sm fw-bold" style="max-width:300px" placeholder="@App.Resources.Views.Home.WorkoutNamePlanPlaceholder" required />
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-dark btn-sm add-exercise-to-workout">@App.Resources.Views.Home.AddExerciseBtn</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm remove-workout-btn">@App.Resources.Views.Home.Remove</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <input type="text" name="Workouts[${wIdx}].WorkoutDesc" class="form-control form-control-sm mb-3" placeholder="@App.Resources.Views.Home.DescOptionalPlaceholder" />
+                <div class="exercises-container"></div>
+                <div class="text-muted small text-center py-2 no-exercises-hint">@App.Resources.Views.Home.ClickAddExerciseHint</div>
+            </div>`;
+        card.querySelector('.remove-workout-btn').addEventListener('click', () => {
+            card.remove();
+            updateNoWorkoutsMsg();
+        });
+        card.querySelector('.add-exercise-to-workout').addEventListener('click', async function() {
+            activeWorkoutIdx = card;
+            await loadAllExercises();
+            searchInput.value = '';
+            typeFilter.value = '';
+            renderPickerList();
+            overlay.style.display = 'flex';
+            searchInput.focus();
+        });
+        workoutsContainer.appendChild(card);
+        updateNoWorkoutsMsg();
+    }
+
+    document.getElementById('addWorkoutBtn').addEventListener('click', addWorkout);
+
+    async function loadAllExercises() {
+        if (allExercises.length > 0) return;
+        const res = await fetch('/CoachView/GetAllExercises');
+        allExercises = await res.json();
+        const types = [...new Set(allExercises.map(e => e.type))].sort();
+        types.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t;
+            opt.textContent = t;
+            typeFilter.appendChild(opt);
+        });
+    }
+
+    function renderPickerList() {
+        const query = searchInput.value.toLowerCase();
+        const type = typeFilter.value;
+        const filtered = allExercises.filter(e => {
+            if (query && !e.name.toLowerCase().includes(query)) return false;
+            if (type && e.type !== type) return false;
+            return true;
+        });
+        pickerList.innerHTML = '';
+        if (filtered.length === 0) {
+            pickerList.innerHTML = '<div class="p-3 text-muted small">@App.Resources.Views.Home.NoExercisesFound</div>';
+            return;
+        }
+        filtered.forEach(ex => {
+            const item = document.createElement('div');
+            item.className = 'px-3 py-2 d-flex justify-content-between align-items-center';
+            item.style.cssText = 'cursor:pointer;border-bottom:1px solid #f0f0f0';
+            item.innerHTML = `
+                <div>
+                    <span class="fw-medium">${ex.name}</span>
+                    <small class="text-muted ms-1">(${ex.type})</small>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-dark">@App.Resources.Views.Home.AddBtn</button>`;
+            item.querySelector('button').addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (activeWorkoutIdx) {
+                    addExerciseToWorkout(activeWorkoutIdx, ex.id, ex.name, 3, 10, 0);
+                    const hint = activeWorkoutIdx.querySelector('.no-exercises-hint');
+                    if (hint) hint.style.display = 'none';
+                }
+                overlay.style.display = 'none';
+            });
+            item.addEventListener('mouseenter', () => item.style.background = '#f8f9fa');
+            item.addEventListener('mouseleave', () => item.style.background = '');
+            pickerList.appendChild(item);
+        });
+    }
+
+    document.getElementById('closePickerBtn').addEventListener('click', () => overlay.style.display = 'none');
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.style.display = 'none'; });
+    searchInput.addEventListener('input', renderPickerList);
+    typeFilter.addEventListener('change', renderPickerList);
+
+    const initialData = document.getElementById('initialWorkoutsData');
+    if (initialData) {
+        const initialWorkouts = JSON.parse(initialData.textContent || '[]');
+        initialWorkouts.forEach(w => {
+            addWorkout();
+            const card = workoutsContainer.lastElementChild;
+            card.querySelector('input[name$=".WorkoutName"]').value = w.workoutName || '';
+            card.querySelector('input[name$=".WorkoutDesc"]').value = w.workoutDesc || '';
+            (w.exercises || []).forEach(ex => {
+                addExerciseToWorkout(card, ex.exerciseId, ex.exerciseName, ex.sets, ex.reps, ex.weight);
+            });
+            if ((w.exercises || []).length > 0) {
+                const hint = card.querySelector('.no-exercises-hint');
+                if (hint) hint.style.display = 'none';
+            }
+        });
+    }
+
+    updateNoWorkoutsMsg();
+})();
+</script>
+<style>
+    .exercise-card.drag-over { border-color: var(--primary) !important; box-shadow: 0 0 0 2px rgba(0,0,0,.1); }
+    .drag-handle:active { cursor: grabbing; }
+</style>
+}

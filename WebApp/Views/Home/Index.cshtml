@@ -1,0 +1,188 @@
+@model WebApp.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Dashboard;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Welcome, @User.Identity!.Name!</h2>
+        <p>@App.Resources.Views.Home.DashboardSubtitle</p>
+    </div>
+</div>
+
+<div class="ft-quick-actions mb-4">
+    <a asp-controller="Workouts" asp-action="LogWorkout" class="ft-quick-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogWorkout
+    </a>
+    <a asp-controller="Nutrition" asp-action="LogMeal" class="ft-quick-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogMeal
+    </a>
+    <a asp-controller="Health" asp-action="LogHealth" class="ft-quick-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogHealthBtn
+    </a>
+    <a asp-controller="Goals" asp-action="Create" class="ft-quick-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.CreateGoalBtn
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.CurrentWeight</span>
+                    <div class="ft-stat-icon ft-stat-icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 12-4-4v3H3v2h15v3z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@(Model.CurrentWeightKg.HasValue ? $"{Model.CurrentWeightKg:F1} kg" : "---")</div>
+                @if (Model.WeightGoalKg.HasValue)
+                {
+                    <div class="ft-stat-sub">@App.Resources.Views.Home.GoalLabel: @Model.WeightGoalKg kg</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.TodaysCalories</span>
+                    <div class="ft-stat-icon ft-stat-icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@Model.TodayCalories.ToString("F0") <small style="font-size:.5em;font-weight:500;color:var(--gray-500)">kcal</small></div>
+                @if (Model.DailyCalorieTarget.HasValue)
+                {
+                    <div class="ft-stat-sub">@App.Resources.Views.Home.TargetLabel: @Model.DailyCalorieTarget kcal</div>
+                    <div class="progress mt-2" style="height: 4px;">
+                        <div class="progress-bar" style="width: @(Math.Min(100, Model.TodayCalories / Model.DailyCalorieTarget.Value * 100))%"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.TodaysProtein</span>
+                    <div class="ft-stat-icon ft-stat-icon-green">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767-1.768a2 2 0 1 1-2.829-2.829l-1.767-1.767a2 2 0 1 1-2.829-2.829L2.879 5.708a2 2 0 0 1 2.828-2.829l3.758 3.758a2 2 0 0 1 2.828 2.828l1.768 1.768a2 2 0 0 1 2.828 2.829l1.768 1.767a2 2 0 0 1 0 2.828z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@Model.TodayProtein.ToString("F1") <small style="font-size:.5em;font-weight:500;color:var(--gray-500)">g</small></div>
+                @if (Model.DailyProteinTarget.HasValue)
+                {
+                    <div class="ft-stat-sub">@App.Resources.Views.Home.TargetLabel: @Model.DailyProteinTarget g</div>
+                    <div class="progress mt-2" style="height: 4px;">
+                        <div class="progress-bar bg-success" style="width: @(Math.Min(100, Model.TodayProtein / Model.DailyProteinTarget.Value * 100))%"></div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.SleepQuality</span>
+                    <div class="ft-stat-icon ft-stat-icon-red">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@(Model.LastSleepHours.HasValue ? $"{Model.LastSleepHours:F1}h" : "---")</div>
+                @if (Model.LastRestingHeartRate.HasValue)
+                {
+                    <div class="ft-stat-sub">@App.Resources.Views.Home.RestingHRLabel: @Model.LastRestingHeartRate bpm</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>@App.Resources.Views.Home.ActiveTrainingPlan</span>
+                <a asp-controller="Workouts" asp-action="Index" class="btn btn-sm btn-dark">@App.Resources.Views.Home.View</a>
+            </div>
+            <div class="card-body">
+                @if (Model.ActiveTrainingPlanName != null)
+                {
+                    <h6 class="fw-bold mb-1">@Model.ActiveTrainingPlanName</h6>
+                    @if (Model.ActiveTrainingPlanDesc != null)
+                    {
+                        <p class="text-muted small mb-2">@Model.ActiveTrainingPlanDesc</p>
+                    }
+                    @if (Model.ActiveTrainingPlanCoach != null)
+                    {
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted">@App.Resources.Views.Home.CoachLabel</small>
+                            <small class="fw-medium">@Model.ActiveTrainingPlanCoach</small>
+                        </div>
+                    }
+                    @if (Model.ActiveTrainingPlanUntil.HasValue)
+                    {
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">@App.Resources.Views.Home.UntilLabel</small>
+                            <small class="fw-medium">@Model.ActiveTrainingPlanUntil.Value.ToString("d/M/yyyy")</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-3">
+                        <p class="text-muted mb-2">@App.Resources.Views.Home.NoDataYet</p>
+                        <a asp-controller="Workouts" asp-action="Index" class="btn btn-sm btn-outline-dark">@App.Resources.Views.Home.BrowseWorkouts</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>@App.Resources.Views.Home.ActiveMealPlan</span>
+                <a asp-controller="Nutrition" asp-action="Index" class="btn btn-sm btn-dark">@App.Resources.Views.Home.View</a>
+            </div>
+            <div class="card-body">
+                @if (Model.ActiveMealPlanName != null)
+                {
+                    <h6 class="fw-bold mb-1">@Model.ActiveMealPlanName</h6>
+                    @if (Model.ActiveMealPlanDesc != null)
+                    {
+                        <p class="text-muted small mb-2">@Model.ActiveMealPlanDesc</p>
+                    }
+                    @if (Model.ActiveMealPlanCoach != null)
+                    {
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted">@App.Resources.Views.Home.CoachLabel</small>
+                            <small class="fw-medium">@Model.ActiveMealPlanCoach</small>
+                        </div>
+                    }
+                    @if (Model.DailyCalorieTarget.HasValue)
+                    {
+                        <div class="d-flex justify-content-between">
+                            <small class="text-muted">@App.Resources.Views.Home.DailyTargetLabel</small>
+                            <small class="fw-medium">@Model.DailyCalorieTarget kcal / @Model.DailyProteinTarget g @App.Resources.Views.Home.ProteinShort</small>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-3">
+                        <p class="text-muted mb-2">@App.Resources.Views.Home.NoDataYet</p>
+                        <a asp-controller="Nutrition" asp-action="Index" class="btn btn-sm btn-outline-dark">@App.Resources.Views.Home.BrowseNutrition</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

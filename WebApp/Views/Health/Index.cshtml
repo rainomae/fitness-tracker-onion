@@ -1,0 +1,248 @@
+@model WebApp.ViewModels.HealthIndexViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.Health;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.HealthMetrics</h2>
+        <p>@App.Resources.Views.Home.HealthSubtitle</p>
+    </div>
+    <a asp-action="LogHealth" class="btn btn-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.LogHealth
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.CurrentWeight</span>
+                    <div class="ft-stat-icon ft-stat-icon-blue">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 12-4-4v3H3v2h15v3z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@(Model.CurrentWeightKg.HasValue ? $"{Model.CurrentWeightKg:F1} kg" : "---")</div>
+                @if (Model.WeightChangeSinceYesterday.HasValue)
+                {
+                    var change = Model.WeightChangeSinceYesterday.Value;
+                    var color = change > 0 ? "color:var(--danger)" : "color:var(--accent)";
+                    <div class="ft-stat-sub" style="@color">@(change > 0 ? "+" : "")@change.ToString("F1") kg @App.Resources.Views.Home.FromYesterday</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.LastNightSleep</span>
+                    <div class="ft-stat-icon ft-stat-icon-amber">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@(Model.LastSleepHours.HasValue ? $"{Model.LastSleepHours:F1} {App.Resources.Views.Home.HoursLabel}" : "---")</div>
+                @if (Model.AvgSleepHours.HasValue)
+                {
+                    <div class="ft-stat-sub">@App.Resources.Views.Home.AvgLabel: @Model.AvgSleepHours.Value.ToString("F1") @App.Resources.Views.Home.HoursLabel</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card ft-stat-card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="ft-stat-label">@App.Resources.Views.Home.RestingHeartRate</span>
+                    <div class="ft-stat-icon ft-stat-icon-red">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    </div>
+                </div>
+                <div class="ft-stat-value">@(Model.LastRestingHeartRate.HasValue ? $"{Model.LastRestingHeartRate} bpm" : "---")</div>
+                <div class="ft-stat-sub">@App.Resources.Views.Home.NormalRange</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.RecentEntries.Count >= 2)
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">@App.Resources.Views.Home.WeightTrend</div>
+                <div class="card-body">
+                    <div class="ft-chart-container">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">@App.Resources.Views.Home.SleepTrend</div>
+                <div class="card-body">
+                    <div class="ft-chart-container">
+                        <canvas id="sleepChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <form method="get">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.SearchNotes</label>
+                    <input type="text" name="search" value="@Model.Search" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchMoodNotes" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.From</label>
+                    <input type="date" name="dateFrom" value="@Model.DateFrom" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small mb-1">@App.Resources.Views.Home.To</label>
+                    <input type="date" name="dateTo" value="@Model.DateTo" class="form-control form-control-sm" />
+                </div>
+                <div class="col-md-2 d-flex gap-1">
+                    <button type="submit" class="btn btn-dark btn-sm flex-grow-1">@App.Resources.Views.Home.Filter</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">@App.Resources.Views.Home.Clear</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">@App.Resources.Views.Home.HealthLogHistory</div>
+    @if (!Model.RecentEntries.Any())
+    {
+        <div class="card-body">
+            <div class="text-center py-3">
+                <p class="text-muted mb-0">@App.Resources.Views.Home.NoHealthDataYet</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>@App.Resources.Views.Home.Date</th>
+                        <th>@App.Resources.Views.Home.WeightKgHeader</th>
+                        <th>@App.Resources.Views.Home.SleepHeader</th>
+                        <th>@App.Resources.Views.Home.HeartRateHeader</th>
+                        <th>@App.Resources.Views.Home.MoodNotes</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in Model.RecentEntries)
+                    {
+                        <tr>
+                            <td class="fw-medium">@entry.Since.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                            <td>@(entry.BodyWeightKg?.ToString("F1") ?? "---")</td>
+                            <td>@(entry.HoursOfSleep?.ToString("F1") ?? "---")</td>
+                            <td>@(entry.RestingHeartRate?.ToString() ?? "---")</td>
+                            <td>@(entry.FeelingOrGoal ?? "---")</td>
+                            <td class="text-end">
+                                <form asp-action="Delete" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@entry.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('@App.Resources.Views.Home.ConfirmDelete')">@App.Resources.Views.Home.Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+(function() {
+    if (typeof Chart === 'undefined') return;
+
+    var entries = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.RecentEntries.OrderBy(e => e.Since).Select(e => new {
+            date = e.Since.ToLocalTime().ToString("dd.MM"),
+            weight = e.BodyWeightKg,
+            sleep = e.HoursOfSleep,
+            hr = e.RestingHeartRate
+        })
+    ));
+
+    if (entries.length < 2) return;
+
+    var labels = entries.map(e => e.date);
+    var chartOpts = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { font: { size: 11 } } }
+        },
+        elements: { line: { tension: 0.3, borderWidth: 2 }, point: { radius: 3, hoverRadius: 5 } }
+    };
+
+    // Weight chart
+    var weightCanvas = document.getElementById('weightChart');
+    if (weightCanvas) {
+        var weightData = entries.map(e => e.weight);
+        new Chart(weightCanvas, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: weightData,
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    fill: true
+                }]
+            },
+            options: Object.assign({}, chartOpts, {
+                scales: Object.assign({}, chartOpts.scales, {
+                    y: Object.assign({}, chartOpts.scales.y, {
+                        title: { display: true, text: 'kg', font: { size: 11 } }
+                    })
+                })
+            })
+        });
+    }
+
+    // Sleep chart
+    var sleepCanvas = document.getElementById('sleepChart');
+    if (sleepCanvas) {
+        var sleepData = entries.map(e => e.sleep);
+        new Chart(sleepCanvas, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: sleepData,
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    fill: true
+                }]
+            },
+            options: Object.assign({}, chartOpts, {
+                scales: Object.assign({}, chartOpts.scales, {
+                    y: Object.assign({}, chartOpts.scales.y, {
+                        title: { display: true, text: 'hours', font: { size: 11 } }
+                    })
+                })
+            })
+        });
+    }
+})();
+</script>
+}

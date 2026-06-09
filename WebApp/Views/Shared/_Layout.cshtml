@@ -1,0 +1,176 @@
+@using Microsoft.AspNetCore.Identity
+@using App.Domain.Identity
+@inject SignInManager<AppUser> SignInManager
+@inject UserManager<AppUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Fitness & Nutrition Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+@if (SignInManager.IsSignedIn(User))
+{
+    var user = await UserManager.GetUserAsync(User);
+    var initials = "";
+    if (user != null)
+    {
+        initials = (user.FirstName?.Length > 0 ? user.FirstName[0].ToString() : "") +
+                   (user.LastName?.Length > 0 ? user.LastName[0].ToString() : "");
+    }
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+
+    <div class="ft-app">
+        <!-- Sidebar -->
+        <aside class="ft-sidebar" id="sidebar">
+            <div class="ft-sidebar-brand">
+                <div class="ft-sidebar-brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6.5 6.5h11M6.5 17.5h11M4 6.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM20 6.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM4 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM20 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                    </svg>
+                </div>
+                <span class="ft-sidebar-brand-name">FitTracker</span>
+            </div>
+
+            <div class="ft-sidebar-section">
+                <div class="ft-sidebar-label">@App.Resources.Views.Home.Main</div>
+                <a class="ft-sidebar-link @(currentController == "Home" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    @App.Resources.Views.Home.Dashboard
+                </a>
+                <a class="ft-sidebar-link @(currentController == "Workouts" ? "active" : "")" asp-area="" asp-controller="Workouts" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767-1.768a2 2 0 1 1-2.829-2.829l-1.767-1.767a2 2 0 1 1-2.829-2.829L2.879 5.708a2 2 0 0 1 2.828-2.829l3.758 3.758a2 2 0 0 1 2.828 2.828l1.768 1.768a2 2 0 0 1 2.828 2.829l1.768 1.767a2 2 0 0 1 0 2.828z"/></svg>
+                    @App.Resources.Views.Home.Workouts
+                </a>
+                <a class="ft-sidebar-link @(currentController == "Nutrition" ? "active" : "")" asp-area="" asp-controller="Nutrition" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2h6v6H2z"/><path d="m3.5 5.5 7 7"/><path d="M5 2v6"/><path d="M2 5h6"/><path d="m17 2-5 5"/><path d="m22 2-10 10"/><path d="M12 18a6 6 0 0 0 6-6"/><path d="M17 22a5 5 0 0 0 0-10"/></svg>
+                    @App.Resources.Views.Home.Nutrition
+                </a>
+                <a class="ft-sidebar-link @(currentController == "Health" ? "active" : "")" asp-area="" asp-controller="Health" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                    @App.Resources.Views.Home.Health
+                </a>
+                <a class="ft-sidebar-link @(currentController == "Goals" ? "active" : "")" asp-area="" asp-controller="Goals" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    @App.Resources.Views.Home.Goals
+                </a>
+            </div>
+
+            <div class="ft-sidebar-section">
+                <div class="ft-sidebar-label">@App.Resources.Views.Home.Coaching</div>
+                <a class="ft-sidebar-link @(currentController == "Coaches" ? "active" : "")" asp-area="" asp-controller="Coaches" asp-action="Index">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    @App.Resources.Views.Home.MyCoaches
+                </a>
+                @if (User.IsInRole("coach") || User.IsInRole("admin"))
+                {
+                    <a class="ft-sidebar-link @(currentController == "CoachView" ? "active" : "")" asp-area="" asp-controller="CoachView" asp-action="Index">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6"/><path d="M9 17h3"/></svg>
+                        @App.Resources.Views.Home.CoachView
+                    </a>
+                }
+            </div>
+
+            @if (User.IsInRole("admin"))
+            {
+                <div class="ft-sidebar-section">
+                    <div class="ft-sidebar-label">@App.Resources.Views.Home.Administration</div>
+                    @{
+                        var adminAction = ViewContext.RouteData.Values["action"]?.ToString();
+                        var isAdminArea = ViewContext.RouteData.Values["area"]?.ToString() == "Admin";
+                        var isUsersPage = isAdminArea && (adminAction == "Users" || adminAction == "EditUser");
+                    }
+                    <a class="ft-sidebar-link @(isAdminArea && !isUsersPage ? "active" : "")" asp-area="Admin" asp-controller="Admin" asp-action="Index">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                        @App.Resources.Views.Home.Admin
+                    </a>
+                    <a class="ft-sidebar-link @(isUsersPage ? "active" : "")" asp-area="Admin" asp-controller="Admin" asp-action="Users">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Users
+                    </a>
+                </div>
+            }
+        </aside>
+
+        <!-- Sidebar overlay for mobile -->
+        <div class="ft-sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main wrapper -->
+        <div class="ft-main-wrapper">
+            <!-- Topbar -->
+            <header class="ft-topbar">
+                <div class="ft-topbar-left">
+                    <button class="ft-menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                    <span class="ft-topbar-title">@ViewData["Title"]</span>
+                </div>
+                <div class="ft-topbar-right">
+                    <partial name="_LanguageSelection" />
+                    <partial name="_LoginPartial" />
+                </div>
+            </header>
+
+            <!-- Main content -->
+            <main class="ft-main" role="main">
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <footer class="ft-footer">
+                &copy; 2026 Fitness &amp; Nutrition Tracker
+            </footer>
+        </div>
+    </div>
+}
+else
+{
+    <div class="ft-auth-layout">
+        <header class="ft-auth-topbar">
+            <a class="ft-auth-topbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <div class="ft-sidebar-brand-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6.5 6.5h11M6.5 17.5h11M4 6.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM20 6.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM4 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM20 22a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                    </svg>
+                </div>
+                FitTracker
+            </a>
+            <ul class="ft-auth-topbar-links">
+                <partial name="_LanguageSelection" />
+                <li>
+                    <a asp-area="Identity" asp-page="/Account/Login">@App.Resources.Views.Home.Login</a>
+                </li>
+                <li>
+                    <a class="ft-auth-btn-primary" asp-area="Identity" asp-page="/Account/Register">@App.Resources.Views.Home.Register</a>
+                </li>
+            </ul>
+        </header>
+
+        <main class="ft-auth-main" role="main">
+            <div class="ft-auth-card">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+}
+
+    @if (TempData["ToastMessage"] != null)
+    {
+        <meta name="ft-toast" content="@TempData["ToastMessage"]" data-type="@(TempData["ToastType"] ?? "success")" />
+    }
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

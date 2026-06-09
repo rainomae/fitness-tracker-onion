@@ -1,0 +1,86 @@
+@model List<App.DTO.v1.ExerciseDto>
+@{
+    ViewData["Title"] = App.Resources.Views.Home.ManageExercises;
+}
+
+<div class="ft-page-header">
+    <div>
+        <h2>@App.Resources.Views.Home.Exercises</h2>
+        <p>@App.Resources.Views.Home.ManageExerciseLibrary</p>
+    </div>
+    <a asp-area="Admin" asp-action="CreateExercise" class="btn btn-dark btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        @App.Resources.Views.Home.AddExerciseTitle
+    </a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <div class="row g-2">
+            <div class="col-md-6">
+                <input type="text" id="exerciseSearch" class="form-control form-control-sm" placeholder="@App.Resources.Views.Home.SearchExercises" />
+            </div>
+            <div class="col-md-4">
+                <select id="exerciseTypeFilter" class="form-select form-select-sm">
+                    <option value="">@App.Resources.Views.Home.AllTypes</option>
+                    @foreach (var t in Model.Select(e => e.ExerciseType ?? "Other").Distinct().OrderBy(t => t))
+                    {
+                        <option value="@t">@t</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover" id="exerciseTable">
+            <thead>
+                <tr>
+                    <th>@App.Resources.Views.Home.NameEnHeader</th>
+                    <th>@App.Resources.Views.Home.Type</th>
+                    <th>@App.Resources.Views.Home.Description</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ex in Model)
+                {
+                    <tr data-name="@ex.ExerciseName.ToLower()" data-type="@(ex.ExerciseType ?? "Other")">
+                        <td class="fw-medium">@ex.ExerciseName</td>
+                        <td><span class="badge" style="background:var(--primary-light);color:var(--primary)">@ex.ExerciseType</span></td>
+                        <td class="text-muted">@ex.ExerciseDesc</td>
+                        <td>
+                            <form asp-area="Admin" asp-action="DeleteExercise" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@ex.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('@App.Resources.Views.Home.ConfirmDelete')">@App.Resources.Views.Home.Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function() {
+    const search = document.getElementById('exerciseSearch');
+    const typeFilter = document.getElementById('exerciseTypeFilter');
+    function filter() {
+        const q = search.value.toLowerCase();
+        const type = typeFilter.value;
+        document.querySelectorAll('#exerciseTable tbody tr').forEach(row => {
+            const nameMatch = !q || row.getAttribute('data-name').includes(q);
+            const typeMatch = !type || row.getAttribute('data-type') === type;
+            row.style.display = nameMatch && typeMatch ? '' : 'none';
+        });
+    }
+    search.addEventListener('input', filter);
+    typeFilter.addEventListener('change', filter);
+})();
+</script>
+}

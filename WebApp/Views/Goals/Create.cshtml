@@ -1,0 +1,78 @@
+@model WebApp.ViewModels.CreateGoalViewModel
+@{
+    ViewData["Title"] = App.Resources.Views.Home.CreateGoalTitle;
+}
+
+<nav class="ft-breadcrumb">
+    <a asp-controller="Home" asp-action="Index">@App.Resources.Views.Home.Dashboard</a>
+    <span class="ft-breadcrumb-sep">/</span>
+    <a asp-controller="Goals" asp-action="Index">@App.Resources.Views.Home.Goals</a>
+    <span class="ft-breadcrumb-sep">/</span>
+    <span class="ft-breadcrumb-current">@App.Resources.Views.Home.CreateGoalTitle</span>
+</nav>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">@App.Resources.Views.Home.CreateGoalTitle</div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="GoalName" class="form-label">@App.Resources.Views.Home.GoalNameLabel</label>
+                        <input asp-for="GoalName" class="form-control" placeholder="@App.Resources.Views.Home.GoalNamePlaceholder" />
+                        <span asp-validation-for="GoalName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GoalDesc" class="form-label">@App.Resources.Views.Home.Description</label>
+                        <input asp-for="GoalDesc" class="form-control" placeholder="@App.Resources.Views.Home.OptionalDescriptionPlaceholder" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GoalType" class="form-label">@App.Resources.Views.Home.GoalType</label>
+                        <select asp-for="GoalType" class="form-select">
+                            <option value="">@App.Resources.Views.Home.SelectTypeOption</option>
+                            <option value="weight">@App.Resources.Views.Home.GoalTypeWeight</option>
+                            <option value="performance">@App.Resources.Views.Home.GoalTypePerformance</option>
+                            <option value="nutrition">@App.Resources.Views.Home.GoalTypeNutrition</option>
+                            <option value="other">@App.Resources.Views.Home.GoalTypeOther</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="GoalCurrentAmount" class="form-label">@App.Resources.Views.Home.CurrentValue</label>
+                            <input asp-for="GoalCurrentAmount" type="number" step="0.1" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="GoalTargetAmount" class="form-label">@App.Resources.Views.Home.TargetValue</label>
+                            <input asp-for="GoalTargetAmount" type="number" step="0.1" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="StartLine" class="form-label">@App.Resources.Views.Home.StartDate</label>
+                            <input asp-for="StartLine" type="date" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Deadline" class="form-label">@App.Resources.Views.Home.DeadlineLabel</label>
+                            <input asp-for="Deadline" type="date" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a asp-action="Index" class="btn btn-outline-secondary">@App.Resources.Views.Home.Cancel</a>
+                        <button type="submit" class="btn btn-dark">@App.Resources.Views.Home.CreateGoalBtnSave</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

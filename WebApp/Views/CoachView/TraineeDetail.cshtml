@@ -1,0 +1,218 @@
+@using App.Domain.Identity
+@using App.DTO.v1
+@{
+    ViewData["Title"] = App.Resources.Views.Home.TraineeDetailTitle;
+    var trainee = ViewBag.Trainee as AppUser;
+    var recentWorkouts = ViewBag.RecentWorkouts as List<WorkoutEntryDto>;
+    var recentHealth = ViewBag.RecentHealth as List<HealthEntryDto>;
+    var goals = ViewBag.Goals as List<GoalDto>;
+    var workoutPlans = ViewBag.WorkoutPlans as List<WorkoutPlanDto> ?? new();
+    var mealPlans = ViewBag.MealPlans as List<MealPlanDto> ?? new();
+}
+
+<div class="mb-4">
+    <a asp-action="Index" class="text-decoration-none d-inline-flex align-items-center gap-1" style="font-size:.8125rem">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+        @App.Resources.Views.Home.BackToTrainees
+    </a>
+</div>
+
+<div class="ft-page-header">
+    <div class="d-flex align-items-center gap-3">
+        <div class="ft-user-avatar" style="width:48px;height:48px;font-size:1rem">
+            @(trainee?.FirstName?.Length > 0 ? trainee.FirstName[0].ToString() : "")@(trainee?.LastName?.Length > 0 ? trainee.LastName[0].ToString() : "")
+        </div>
+        <div>
+            <h2 class="mb-0">@trainee?.FirstName @trainee?.LastName</h2>
+            <p class="mb-0">@trainee?.Email</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="CreatePlan" asp-route-traineeId="@trainee!.Id" class="btn btn-dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            @App.Resources.Views.Home.WorkoutPlanBtn
+        </a>
+        <a asp-action="CreateMealPlan" asp-route-traineeId="@trainee.Id" class="btn btn-outline-dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:.375rem;vertical-align:-2px"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            @App.Resources.Views.Home.MealPlanBtn
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>@App.Resources.Views.Home.WorkoutPlansHeader</span>
+                <a asp-action="CreatePlan" asp-route-traineeId="@trainee!.Id" class="btn btn-dark btn-sm">@App.Resources.Views.Home.NewBtn</a>
+            </div>
+            <div class="list-group list-group-flush">
+                @if (!workoutPlans.Any())
+                {
+                    <div class="list-group-item text-muted text-center py-3">@App.Resources.Views.Home.NoWorkoutPlansAssigned</div>
+                }
+                @foreach (var wp in workoutPlans)
+                {
+                    var isActive = wp.Since <= DateTime.UtcNow && (wp.Until == null || wp.Until >= DateTime.UtcNow);
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <a asp-action="ViewWorkoutPlan" asp-route-id="@wp.Id" class="fw-medium text-decoration-none">@wp.WorkoutPlanName</a>
+                                @if (isActive) { <span class="badge bg-success ms-1">@App.Resources.Views.Home.Active</span> }
+                            </div>
+                            <div class="d-flex gap-1">
+                                <a asp-action="EditWorkoutPlan" asp-route-id="@wp.Id" class="btn btn-sm btn-outline-secondary py-0 px-1" title="@App.Resources.Views.Home.Edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 delete-wp-btn" data-id="@wp.Id" title="@App.Resources.Views.Home.Delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="text-muted">@wp.Since.ToString("d/M/yyyy") - @(wp.Until?.ToString("d/M/yyyy") ?? App.Resources.Views.Home.OngoingPlan)</small>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>@App.Resources.Views.Home.MealPlansHeader</span>
+                <a asp-action="CreateMealPlan" asp-route-traineeId="@trainee!.Id" class="btn btn-outline-dark btn-sm">@App.Resources.Views.Home.NewBtn</a>
+            </div>
+            <div class="list-group list-group-flush">
+                @if (!mealPlans.Any())
+                {
+                    <div class="list-group-item text-muted text-center py-3">@App.Resources.Views.Home.NoMealPlansAssigned</div>
+                }
+                @foreach (var mp in mealPlans)
+                {
+                    var isActive = mp.Since <= DateTime.UtcNow && (mp.Until == null || mp.Until >= DateTime.UtcNow);
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <a asp-action="ViewMealPlan" asp-route-id="@mp.Id" class="fw-medium text-decoration-none">@mp.MealPlanName</a>
+                                @if (isActive) { <span class="badge bg-success ms-1">@App.Resources.Views.Home.Active</span> }
+                            </div>
+                            <div class="d-flex gap-1">
+                                <a asp-action="EditMealPlan" asp-route-id="@mp.Id" class="btn btn-sm btn-outline-secondary py-0 px-1" title="@App.Resources.Views.Home.Edit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-1 delete-mp-btn" data-id="@mp.Id" title="@App.Resources.Views.Home.Delete">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <small class="text-muted">@mp.Since.ToString("d/M/yyyy") - @(mp.Until?.ToString("d/M/yyyy") ?? App.Resources.Views.Home.OngoingPlan)</small>
+                        @if (mp.DailyKcalTarget.HasValue) { <small class="text-muted ms-2">@mp.DailyKcalTarget kcal</small> }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">@App.Resources.Views.Home.RecentWorkoutsHeader</div>
+            <div class="list-group list-group-flush">
+                @if (recentWorkouts == null || !recentWorkouts.Any())
+                {
+                    <div class="list-group-item text-muted text-center py-3">@App.Resources.Views.Home.NoWorkoutLogsYet</div>
+                }
+                @foreach (var we in recentWorkouts ?? new List<WorkoutEntryDto>())
+                {
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="fw-medium">@we.WorkoutName</span>
+                            <small class="text-muted">@we.Since.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                        </div>
+                        @if (we.Notes != null) { <small class="text-muted">@we.Notes</small> }
+
+                        <form asp-action="AddFeedback" method="post" class="mt-2 d-flex gap-2">
+                            <input type="hidden" name="traineeId" value="@trainee!.Id" />
+                            <input type="hidden" name="workoutEntryId" value="@we.Id" />
+                            <input type="text" name="content" class="form-control form-control-sm"
+                                   placeholder="@App.Resources.Views.Home.LeaveFeedback" required />
+                            <button class="btn btn-sm btn-dark">@App.Resources.Views.Home.SendBtn</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header">@App.Resources.Views.Home.RecentHealthData</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>@App.Resources.Views.Home.DateHeader</th><th>@App.Resources.Views.Home.WeightHeader2</th><th>@App.Resources.Views.Home.SleepHeader2</th><th>@App.Resources.Views.Home.HrHeader</th></tr></thead>
+                    <tbody>
+                        @if (recentHealth == null || !recentHealth.Any())
+                        {
+                            <tr><td colspan="4" class="text-muted text-center py-3">@App.Resources.Views.Home.NoHealthData</td></tr>
+                        }
+                        @foreach (var h in recentHealth ?? new List<HealthEntryDto>())
+                        {
+                            <tr>
+                                <td class="fw-medium">@h.Since.ToLocalTime().ToString("dd.MM")</td>
+                                <td>@(h.BodyWeightKg?.ToString("F1") ?? "---")</td>
+                                <td>@(h.HoursOfSleep?.ToString("F1") ?? "---")</td>
+                                <td>@(h.RestingHeartRate?.ToString() ?? "---")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">@App.Resources.Views.Home.GoalsHeader</div>
+            <div class="list-group list-group-flush">
+                @if (goals == null || !goals.Any())
+                {
+                    <div class="list-group-item text-muted text-center py-3">@App.Resources.Views.Home.NoActiveGoalsShort</div>
+                }
+                @foreach (var g in goals ?? new List<GoalDto>())
+                {
+                    var pct = g.GoalTargetAmount > 0
+                        ? (int)Math.Min(100, g.GoalCurrentAmount / g.GoalTargetAmount * 100) : 0;
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-medium">@g.GoalName</span>
+                            <small class="text-muted">@g.GoalCurrentAmount / @g.GoalTargetAmount</small>
+                        </div>
+                        <div class="progress" style="height:4px">
+                            <div class="progress-bar" style="width:@pct%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(function() {
+    document.querySelectorAll('.delete-wp-btn').forEach(function(btn) {
+        btn.addEventListener('click', async function() {
+            if (!confirm('@App.Resources.Views.Home.ConfirmDeleteWp')) return;
+            var res = await fetch('@Url.Action("DeleteWorkoutPlan", "CoachView")' + '?id=' + btn.dataset.id, { method: 'POST', credentials: 'same-origin' });
+            if (res.ok) window.location.reload();
+            else alert('@App.Resources.Views.Home.ErrorPrefix ' + res.status);
+        });
+    });
+    document.querySelectorAll('.delete-mp-btn').forEach(function(btn) {
+        btn.addEventListener('click', async function() {
+            if (!confirm('@App.Resources.Views.Home.ConfirmDeleteMp')) return;
+            var res = await fetch('@Url.Action("DeleteMealPlan", "CoachView")' + '?id=' + btn.dataset.id, { method: 'POST', credentials: 'same-origin' });
+            if (res.ok) window.location.reload();
+            else alert('@App.Resources.Views.Home.ErrorPrefix ' + res.status);
+        });
+    });
+})();
+</script>
+}
